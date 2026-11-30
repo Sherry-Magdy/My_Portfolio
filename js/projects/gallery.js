@@ -23,7 +23,10 @@ window.PP_GALLERY = {
     },
     outputs: [
       "../imgs/gallery/orders-kitchen/kitchen.jpg",
-      "../imgs/gallery/orders-kitchen/instagram.jpg"
+      "../imgs/gallery/orders-kitchen/instagram.jpg",
+       "../imgs/gallery/orders-kitchen/messenger-menu.jpg",
+      "../imgs/gallery/orders-kitchen/messenger-order.jpg",
+      "../imgs/gallery/orders-kitchen/telegram-kitchen.jpg"
     ],
     outputCaptions: [
       {
@@ -33,6 +36,18 @@ window.PP_GALLERY = {
       {
         en: "A real order in the Instagram DM: two Spanish lattes, then the customer changes the order and the cart follows",
         ar: "طلب حقيقي على إنستجرام: اتنين سبانيش لاتيه، وبعدين العميل عدّل الطلب والسلة اتغيرت معاه"
+      },
+       {
+        en: "The same flow on Messenger: the menu, an order in Arabic and English, and the live cart",
+        ar: "نفس الفلو على ماسنجر: المنيو، طلب بالعربي والإنجليزي، والسلة الحية"
+      },
+      {
+        en: "Order confirmed, with the cart saved when the cafe is closed",
+        ar: "تأكيد الطلب، والسلة بتتحفظ لو الكافيه مقفول"
+      },
+      {
+        en: "What the kitchen gets on Telegram: new orders, a customer who needs a person, and the error alert",
+        ar: "اللي بيوصل للمطبخ على تيليجرام: طلبات جديدة، عميل عايز حد، وتنبيه الخطأ"
       }
     ],
     problem: {
@@ -55,7 +70,11 @@ window.PP_GALLERY = {
       "../imgs/gallery/mozakra/teacher.jpg",
       "../imgs/gallery/mozakra/drive.jpg",
       "../imgs/gallery/mozakra/tracker.jpg",
-      "../imgs/gallery/mozakra/error.jpg"
+      "../imgs/gallery/mozakra/error.jpg",
+       "../imgs/gallery/mozakra/review-email.jpg",
+      "../imgs/gallery/mozakra/review-quiz.jpg",
+      "../imgs/gallery/mozakra/review-results.jpg",
+      "../imgs/gallery/mozakra/weekly-report.jpg"
     ],
     outputCaptions: [
       {
@@ -73,6 +92,22 @@ window.PP_GALLERY = {
       {
         en: "When the file isn't a PDF, the teacher gets a plain-language email instead of a silent failure",
         ar: "لما الملف مايكونش PDF، المدرّس بيوصله إيميل بلغة واضحة بدل ما العملية تفشل في صمت"
+      },
+      {
+        en: "The daily 5-minute review email: today's questions, picked for the student",
+        ar: "إيميل المراجعة اليومي، 5 دقايق: أسئلة النهارده مختارة للطالب"
+      },
+      {
+        en: "The review quiz: five questions to answer",
+        ar: "اختبار المراجعة: خمس أسئلة للإجابة عليها"
+      },
+      {
+        en: "The results: right answers move up a box, wrong ones come back tomorrow",
+        ar: "النتيجة: الإجابات الصح بتطلع لصندوق أعلى، والغلط بترجع بكرة"
+      },
+      {
+        en: "The weekly report for the teacher: scores per student, weakest topics and hardest questions",
+        ar: "التقرير الأسبوعي للمدرّس: درجات كل طالب، أضعف المواضيع وأصعب الأسئلة"
       }
     ],
     problem: {
@@ -94,7 +129,13 @@ window.PP_GALLERY = {
     outputs: [
       "../imgs/gallery/pharmacy/expiry.jpg",
       "../imgs/gallery/pharmacy/telegram.jpg",
-      "../imgs/gallery/pharmacy/whatsapp.jpg",
+       [
+        "../imgs/gallery/pharmacy/whatsapp-1.jpg",
+        "../imgs/gallery/pharmacy/whatsapp-2.jpg",
+        "../imgs/gallery/pharmacy/whatsapp-3.jpg",
+        "../imgs/gallery/pharmacy/whatsapp-4.jpg"
+      ],
+
       "../imgs/gallery/pharmacy/sheet.jpg"
     ],
     outputCaptions: [

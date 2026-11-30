@@ -260,10 +260,23 @@
     }
 
     if (g.workflow) add(g.workflow, has(g.workflowCaption) ? g.workflowCaption : STR.wf);
+    function addGroup(srcs, cap, k) {
+      srcs = srcs.filter(Boolean);
+      if (!srcs.length) return;
+      var gid = setId + ":" + k;
+      LB_SETS[gid] = srcs.map(function (s) { return { src: s, cap: cap }; });
+      figs.push('<figure class="pp-shot">' +
+        '<a class="pp-thumb" href="' + gEsc(srcs[0]) + '" data-lb="' + gid + '" data-lb-i="0" data-missing="' + gEsc(srcs[0]) + '" aria-label="' + gEsc(STR.open) + '">' +
+        '<img src="' + gEsc(srcs[0]) + '" alt="' + gEsc((cap && cap.en) || "") + '" loading="lazy" decoding="async"' +
+        ' onerror="var f=this.closest(\'figure\');if(f){f.classList.add(\'is-missing\');}">' +
+        '<span class="pp-thumb-zoom" aria-hidden="true"></span>' +
+        (srcs.length > 1 ? '<b class="pp-count">' + srcs.length + '</b>' : '') + '</a>' +
+        (has(cap) ? '<figcaption>' + bi(cap) + '</figcaption>' : '') + '</figure>');
+    }
     (g.outputs || []).forEach(function (src, i) {
       var cap = (g.outputCaptions || [])[i];
       if (!has(cap) && i === 0) cap = STR.out;
-      add(src, cap);
+      if (Array.isArray(src)) addGroup(src, cap, i); else add(src, cap);
     });
     if (!figs.length) return;
 
