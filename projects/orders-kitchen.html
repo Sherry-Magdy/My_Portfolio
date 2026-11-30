@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sherry Magdy — Orders &amp; Kitchen</title>
+<meta name="description" content="Customers order in a normal DM. The workflow reads the message with AI, keeps a live cart in Google Sheets, sends the order to the kitchen on Telegram, and answers the customer in the same chat. A second workflow runs the kitchen side and the daily special.">
+<meta name="author" content="Sherry Magdy">
+<meta name="theme-color" content="#fdfaff">
+<link rel="icon" type="image/png" href="../imgs/site/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/home.css">
+<link rel="stylesheet" href="../css/projects.css">
+<link rel="stylesheet" href="../css/lab.css">
+<script>(function(){try{var r=document.documentElement,s=localStorage,q=new URLSearchParams(location.search);
+var t=q.get('theme')||s.getItem('sm-theme'),l=q.get('lang')||s.getItem('sm-lang');
+r.setAttribute('data-theme',t==='dark'?'dark':'light');l=l==='ar'?'ar':'en';r.lang=l;r.dir=l==='ar'?'rtl':'ltr';}catch(e){}})();</script>
+</head>
+<body class="pp"><div class="bg-layer" aria-hidden="true"><span class="glow glow-1"></span><span class="glow glow-2"></span><span class="glow glow-3"></span><canvas id="net"></canvas><span class="grain"></span></div><header class="nav-wrap"><nav class="nav" aria-label="Main"><a class="brand" href="../index.html" aria-label="Sherry Magdy — home"><span class="brand-mark"><svg viewBox="0 0 150 74" role="img" aria-hidden="true"><defs>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/>
+<stop offset=".62" stop-color="#ff6ba8"/><stop offset="1" stop-color="#37d3f0"/></linearGradient></defs>
+<text x="10" y="54" class="sig-text" fill="url(#sg)">SM</text>
+<path d="M12 64c16 6 40 7 60 2 13-3 24-6.6 32-9.6" fill="none" stroke="url(#sg)" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></svg></span><span class="brand-txt">Sherry<em>Magdy</em></span></a><div class="nav-links"><a href="../index.html"><span class="t-en">Back to portfolio</span><span class="t-ar">رجوع للبورتفوليو</span></a><a href="index.html" class="is-active"><span class="t-en">All n8n projects</span><span class="t-ar">كل مشاريع n8n</span></a></div><div class="nav-actions"><button class="icon-btn" id="lang-btn" type="button" aria-label="Switch language" title="English / العربية"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lang-txt" id="lang-txt">عربي</span></button><button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme" title="Light / Dark"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button><a href="../index.html#contact" class="btn btn-primary btn-sm nav-cta"><span class="t-en">Let's talk</span><span class="t-ar">كلّمني</span></a></div></nav></header><main class="pp-main"><div class="wrap"><div class="crumb"><a href="../index.html"><span class="t-en">Portfolio</span><span class="t-ar">البورتفوليو</span></a><span class="sep">/</span><a href="index.html"><span class="t-en">n8n projects</span><span class="t-ar">مشاريع n8n</span></a><span class="sep">/</span><span><span class="t-en">Orders &amp; Kitchen</span><span class="t-ar">الطلبات والمطبخ</span></span></div><section class="pp-hero"><p class="pp-num"><span class="dot"></span>01 · n8n</p><h1><span class="t-en">Orders &amp; Kitchen</span><span class="t-ar">الطلبات والمطبخ</span></h1><p class="pp-tagline"><span class="t-en">Instagram + Messenger ordering, start to finish</span><span class="t-ar">طلبات إنستجرام وماسنجر من أولها لآخرها</span></p><p class="pp-lead"><span class="t-en">Customers order in a normal DM. The workflow reads the message with AI, keeps a live cart in Google Sheets, sends the order to the kitchen on Telegram, and answers the customer in the same chat. A second workflow runs the kitchen side and the daily special.</span><span class="t-ar">العميل بيطلب في رسالة عادية على إنستجرام أو ماسنجر. الوورك فلو بيقرأ الرسالة بالـ AI، وبيحفظ السلة في جوجل شيتس، وبيبعت الطلب للمطبخ على تليجرام، ويرد على العميل في نفس الشات. وفيه وورك فلو تاني بيدير ناحية المطبخ وعرض اليوم.</span></p><ul class="chips chips-sm"><li>n8n</li><li>Gemini</li><li>Google Sheets</li><li>Telegram</li><li>Facebook Graph API</li></ul></section><ul class="pp-stats pp-reveal"><li class="pp-stat"><strong>2</strong><span><span class="t-en">workflows</span><span class="t-ar">وورك فلو</span></span></li><li class="pp-stat"><strong>42</strong><span><span class="t-en">nodes</span><span class="t-ar">نود</span></span></li><li class="pp-stat"><strong>5</strong><span><span class="t-en">entry points</span><span class="t-ar">نقطة بداية</span></span></li><li class="pp-stat"><strong>1</strong><span><span class="t-en">AI steps</span><span class="t-ar">خطوة AI</span></span></li></ul><div id="pp-story" data-project="orders-kitchen"></div><section class="pp-block pp-reveal" data-tabs><h2><span class="t-en">How the workflow runs</span><span class="t-ar">الوورك فلو بيمشي إزاي</span></h2><div class="pp-tabs" role="tablist"><button class="pp-tab" type="button" role="tab" aria-selected="true" aria-controls="p-orders-kitchen-dm-orders"><span class="t-en">DM Orders</span><span class="t-ar">طلبات الماسنجر</span><span class="n">21</span></button><button class="pp-tab" type="button" role="tab" aria-selected="false" aria-controls="p-orders-kitchen-kitchen"><span class="t-en">Kitchen, Special &amp; Errors</span><span class="t-ar">المطبخ وعرض اليوم والأخطاء</span><span class="n">21</span></button></div><div class="pp-panel" id="p-orders-kitchen-dm-orders" role="tabpanel"><div class="dg-shell dg"><div class="dg-bar"><div class="dg-title"><span class="t-en">DM Orders</span><span class="t-ar">طلبات الماسنجر</span><small dir="ltr">21 nodes · 24 links</small></div><button class="dg-btn" data-zoom="out" type="button">−</button><button class="dg-btn" data-zoom="in" type="button">+</button><button class="dg-btn" data-zoom="fit" type="button"><span class="t-en">Fit</span><span class="t-ar">ملاءمة</span></button><button class="dg-btn" data-zoom="reset" type="button">100%</button></div><div class="dg-scroll"><svg class="dg-svg" viewBox="0 0 3560 326" width="3560" height="326" data-w="3560" data-h="326" role="img" aria-label="DM Orders">
+<defs><pattern id="dots-orders-kitchendm-orders" width="18" height="18" patternUnits="userSpaceOnUse"><circle class="dots" cx="1.4" cy="1.4" r="1.2"/></pattern><marker id="ar-orders-kitchendm-orders" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(255,92,158,.75)"/></marker><marker id="ac-orders-kitchendm-orders" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(47,201,232,.75)"/></marker><marker id="ab-orders-kitchendm-orders" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(150,160,190,.8)"/></marker></defs>
+<rect width="3560" height="326" fill="url(#dots-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 442 49 C 472 49, 470 49, 500 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 680 49 C 710 49, 708 49, 738 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 918 49 C 948 49, 946 49, 976 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 1156 49 C 1186 49, 1184 49, 1214 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 1394 49 C 1424 49, 1422 49, 1452 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 1632 49 C 1662 49, 1660 49, 1690 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 1870 49 C 1900 49, 1898 49, 1928 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-alt" d="M 1870 49 C 1900 49, 1898 125, 1928 125" marker-end="url(#ac-orders-kitchendm-orders)"/>
+<path class="dg-wire w-alt" d="M 1870 49 C 1900 49, 1898 201, 1928 201" marker-end="url(#ac-orders-kitchendm-orders)"/>
+<path class="dg-wire w-alt" d="M 1870 49 C 1900 49, 1898 277, 1928 277" marker-end="url(#ac-orders-kitchendm-orders)"/>
+<path class="dg-wire w-alt" d="M 1870 49 C 2494 49, 2494 49, 3118 49" marker-end="url(#ac-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2108 49 C 2138 49, 2136 49, 2166 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2108 125 C 2138 125, 2136 125, 2166 125" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 204 49 C 234 49, 232 49, 262 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 204 125 C 234 125, 232 49, 262 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2108 201 C 2138 201, 2136 201, 2166 201" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2346 49 C 2376 49, 2374 49, 2404 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2584 49 C 2614 49, 2612 49, 2642 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2822 49 C 2852 49, 2850 49, 2880 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2346 201 C 2732 201, 2732 49, 3118 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 3298 49 C 3328 49, 3326 49, 3356 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 3060 49 C 3090 49, 3088 49, 3118 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2346 125 C 2732 125, 2732 49, 3118 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<path class="dg-wire w-main" d="M 2108 277 C 2613 277, 2613 49, 3118 49" marker-end="url(#ar-orders-kitchendm-orders)"/>
+<g class="dg-node fam-slate" transform="translate(262,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Read Message</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Menu</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(738,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Find Cart</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(976,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Build AI Prompt</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1214,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4l1.7 4.5 4.5 1.7-4.5 1.7L8 13.8 6.3 9.3 1.8 7.6l4.5-1.7z"/></g>
+<text class="dg-label" x="45" y="32">AI Read Order</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1452,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Decide Reply</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1690,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Route Action</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1928,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Order Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1928,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Cart Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(2166,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Save Cart</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(2166,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Save Order</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1928,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Empty Cart Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Instagram Trigger</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Messenger Trigger</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1928,250)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 7.6a5.4 5.4 0 0 1-5.6 5.4 6 6 0 0 1-2.4-.5L2 13.9l1.3-3.6A5.4 5.4 0 1 1 13.6 7.6Z"/></g>
+<text class="dg-label" x="45" y="32">Call a Human</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(2404,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Close Cart Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(2642,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Close Cart</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(2880,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 7.6a5.4 5.4 0 0 1-5.6 5.4 6 6 0 0 1-2.4-.5L2 13.9l1.3-3.6A5.4 5.4 0 1 1 13.6 7.6Z"/></g>
+<text class="dg-label" x="45" y="32">Kitchen Alert</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(2166,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Empty Cart</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(3118,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 7.6a5.4 5.4 0 0 1-5.6 5.4 6 6 0 0 1-2.4-.5L2 13.9l1.3-3.6A5.4 5.4 0 1 1 13.6 7.6Z"/></g>
+<text class="dg-label" x="45" y="32">Send Reply</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(3356,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Check Delivery</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+</svg></div><div class="dg-hint"><span class="t-en">Drag to pan · zoom with the buttons</span><span class="t-ar">اسحب للتحريك · زوّم بالأزرار</span></div></div><ul class="pp-bullets"><li><span class="t-en">Instagram and Messenger triggers catch every incoming message.</span><span class="t-ar">تريجر للإنستجرام وتريجر للماسنجر بيلقطوا أي رسالة جاية.</span></li><li><span class="t-en">AI turns free text into a structured cart: item, quantity, extras, address.</span><span class="t-ar">الـ AI بيحوّل الكلام الحر لسلة منظمة: الصنف، الكمية، الإضافات، العنوان.</span></li><li><span class="t-en">A switch routes add, remove, confirm, or hand the chat to a human.</span><span class="t-ar">سويتش بيوجّه الطلب: إضافة، حذف، تأكيد، أو تحويل لموظف.</span></li><li><span class="t-en">Cart and order rows are written to Sheets, and the kitchen gets a Telegram alert.</span><span class="t-ar">السلة والطلب بيتسجلوا في الشيت، والمطبخ بيوصله تنبيه على تليجرام.</span></li><li><span class="t-en">The reply goes back to the customer through the Facebook Graph API.</span><span class="t-ar">الرد بيرجع للعميل عن طريق Facebook Graph API.</span></li></ul></div><div class="pp-panel" id="p-orders-kitchen-kitchen" role="tabpanel" hidden><div class="dg-shell dg"><div class="dg-bar"><div class="dg-title"><span class="t-en">Kitchen, Special &amp; Errors</span><span class="t-ar">المطبخ وعرض اليوم والأخطاء</span><small dir="ltr">21 nodes · 18 links</small></div><button class="dg-btn" data-zoom="out" type="button">−</button><button class="dg-btn" data-zoom="in" type="button">+</button><button class="dg-btn" data-zoom="fit" type="button"><span class="t-en">Fit</span><span class="t-ar">ملاءمة</span></button><button class="dg-btn" data-zoom="reset" type="button">100%</button></div><div class="dg-scroll"><svg class="dg-svg" viewBox="0 0 2132 250" width="2132" height="250" data-w="2132" data-h="250" role="img" aria-label="Kitchen, Special &amp; Errors">
+<defs><pattern id="dots-orders-kitchenkitchen" width="18" height="18" patternUnits="userSpaceOnUse"><circle class="dots" cx="1.4" cy="1.4" r="1.2"/></pattern><marker id="ar-orders-kitchenkitchen" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(255,92,158,.75)"/></marker><marker id="ac-orders-kitchenkitchen" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(47,201,232,.75)"/></marker><marker id="ab-orders-kitchenkitchen" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(150,160,190,.8)"/></marker></defs>
+<rect width="2132" height="250" fill="url(#dots-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 204 49 C 234 49, 232 49, 262 49" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 442 49 C 472 49, 470 49, 500 49" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 680 49 C 710 49, 708 49, 738 49" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 918 49 C 948 49, 946 49, 976 49" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-alt" d="M 918 49 C 948 49, 946 125, 976 125" marker-end="url(#ac-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 1156 49 C 1186 49, 1184 49, 1214 49" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 1394 49 C 1424 49, 1422 49, 1452 49" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 1632 49 C 1662 49, 1660 49, 1690 49" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 1870 49 C 1900 49, 1898 49, 1928 49" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-alt" d="M 1870 49 C 1900 49, 1898 125, 1928 125" marker-end="url(#ac-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 204 125 C 234 125, 232 125, 262 125" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 442 125 C 472 125, 470 125, 500 125" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 680 125 C 710 125, 708 125, 738 125" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 918 125 C 948 125, 946 201, 976 201" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 1156 201 C 1186 201, 1184 125, 1214 125" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 204 201 C 234 201, 232 201, 262 201" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 442 201 C 472 201, 470 201, 500 201" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<path class="dg-wire w-main" d="M 680 201 C 710 201, 708 201, 738 201" marker-end="url(#ar-orders-kitchenkitchen)"/>
+<g class="dg-node fam-teal" transform="translate(262,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Find Order</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Kitchen Update</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(500,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Check Order</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(738,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Order OK?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(976,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Status Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1214,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Update Order</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1452,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 7.6a5.4 5.4 0 0 1-5.6 5.4 6 6 0 0 1-2.4-.5L2 13.9l1.3-3.6A5.4 5.4 0 1 1 13.6 7.6Z"/></g>
+<text class="dg-label" x="45" y="24">Facebook Graph</text>
+<text class="dg-label" x="45" y="37">API</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1690,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Delivered?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1928,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h10v12H3zM5.2 5h5.6M5.2 7.6h5.6M5.2 10.2h3.2"/></g>
+<text class="dg-label" x="45" y="32">Done Page</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1928,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h10v12H3zM5.2 5h5.6M5.2 7.6h5.6M5.2 10.2h3.2"/></g>
+<text class="dg-label" x="45" y="24">Message Failed</text>
+<text class="dg-label" x="45" y="37">Page</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(976,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h10v12H3zM5.2 5h5.6M5.2 7.6h5.6M5.2 10.2h3.2"/></g>
+<text class="dg-label" x="45" y="32">Rejected Page</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="24">Every Morning</text>
+<text class="dg-label" x="45" y="37">9:00am</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(262,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Specials</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(500,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="24">Pick Today's</text>
+<text class="dg-label" x="45" y="37">Special</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(738,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 7.6a5.4 5.4 0 0 1-5.6 5.4 6 6 0 0 1-2.4-.5L2 13.9l1.3-3.6A5.4 5.4 0 1 1 13.6 7.6Z"/></g>
+<text class="dg-label" x="45" y="24">Post to Facebook</text>
+<text class="dg-label" x="45" y="37">Page</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(976,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Posted Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1214,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Mark Posted</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14 13H2zM8 6.4v3.2M8 11.2v.1"/></g>
+<text class="dg-label" x="45" y="32">Error Trigger</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(262,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Error Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Log Error</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(738,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 7.6a5.4 5.4 0 0 1-5.6 5.4 6 6 0 0 1-2.4-.5L2 13.9l1.3-3.6A5.4 5.4 0 1 1 13.6 7.6Z"/></g>
+<text class="dg-label" x="45" y="32">Alert Team</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+</svg></div><div class="dg-hint"><span class="t-en">Drag to pan · zoom with the buttons</span><span class="t-ar">اسحب للتحريك · زوّم بالأزرار</span></div></div><ul class="pp-bullets"><li><span class="t-en">A kitchen form marks each order as cooking, done, or rejected.</span><span class="t-ar">فورم للمطبخ بيعلّم الطلب: بيتحضّر، خلص، أو مرفوض.</span></li><li><span class="t-en">The status pages the customer sees are served by the same workflow.</span><span class="t-ar">صفحات الحالة اللي العميل بيشوفها بتتقدّم من نفس الوورك فلو.</span></li><li><span class="t-en">Every morning at 9 the daily special is picked and posted to the Facebook page.</span><span class="t-ar">كل يوم ٩ الصبح بيختار عرض اليوم وينشره على صفحة الفيسبوك.</span></li><li><span class="t-en">Any error is logged to Sheets and pushed to the team on Telegram.</span><span class="t-ar">أي إيرور بيتسجل في الشيت وبيوصل للفريق على تليجرام.</span></li></ul></div><div class="dg-legend"><span><i class="lg-pink"></i><span class="t-en">trigger or messaging</span><span class="t-ar">تريجر أو مراسلة</span></span><span><i class="lg-cyan"></i><span class="t-en">AI step</span><span class="t-ar">خطوة AI</span></span><span><i class="lg-teal"></i><span class="t-en">data</span><span class="t-ar">داتا</span></span><span><i class="lg-slate"></i><span class="t-en">logic</span><span class="t-ar">منطق</span></span></div><p class="note"><span class="t-en">The diagram is generated from the real n8n export: same nodes, same links. Credentials, file ids, chat ids and keys are stripped from everything on this page.</span><span class="t-ar">المخطط متولّد من ملف الـ n8n الأصلي: نفس النودز ونفس الوصلات. كل الـ credentials والـ ids والمفاتيح متشالة من كل حاجة في الصفحة دي.</span></p></section><div id="pp-shots" data-project="orders-kitchen"></div><section class="pp-block pp-reveal"><div class="pp-two"><div class="pp-card pp-reveal"><h3><span class="t-en">Live demo</span><span class="t-ar">الديمو الحيّ</span></h3><p><span class="t-en">Each link is checked when the page opens. Live links show a green badge and open the real form; if the tunnel is down the card shows a static preview instead. Edit projects/demo-links.js to change a link.</span><span class="t-ar">كل لينك بيتشيك أول ما الصفحة تفتح. لو شغّال بيظهر بادج أخضر ويفتح الفورم الحقيقي، ولو التانل واقف بيظهر مكانه معاينة ثابتة. غيّري اللينكات من projects/demo-links.js.</span></p><div class="pp-fields"><div class="pp-field" data-demo="orders-kitchen:instagram" data-state="todo" data-kind="chat"><div class="pp-field-top"><b><span class="t-en">Live demo — message the page</span><span class="t-ar">ديمو حيّ — كلّم الصفحة</span></b><span class="pp-badge"><span class="st st-checking"><span class="t-en">Checking</span><span class="t-ar">بيتشيك</span></span><span class="st st-live"><span class="t-en">Live</span><span class="t-ar">شغّال</span></span><span class="st st-offline"><span class="t-en">Offline</span><span class="t-ar">واقف</span></span></span><span class="todo">TODO</span><span class="hint"><span class="t-en">your Facebook page or m.me link</span><span class="t-ar">لينك صفحة الفيسبوك أو m.me</span></span><a class="pp-open" data-open target="_blank" rel="noopener noreferrer" hidden><span class="t-en">Open live ↗</span><span class="t-ar">افتح اللايف ↗</span></a><button class="pp-retry" type="button" data-retry hidden><span class="t-en">Check again</span><span class="t-ar">جرّب تاني</span></button></div><div class="pp-preview"><div class="pp-chat"><span class="pp-bubble them"><span class="t-en">2 margherita pizzas and a cola please</span><span class="t-ar">عايزة ٢ بيتزا مارجريتا وكولا لو سمحت</span></span><span class="pp-bubble us"><span class="t-en">Added to your cart. Confirm and I will send it to the kitchen.</span><span class="t-ar">ضفتهم للسلة. أكّدي وأنا هبعت الطلب للمطبخ.</span></span><span class="pp-chat-tag"><span class="t-en">How the chat looks</span><span class="t-ar">شكل المحادثة</span></span></div><div class="pp-formmock"><span class="pp-preview-tag"><span class="t-en">Static preview — the live form is offline right now</span><span class="t-ar">معاينة ثابتة — الفورم اللايف واقف دلوقتي</span></span><div class="pp-mock"><div class="pp-mock-row"><span><span class="t-en">Field one</span><span class="t-ar">خانة أولى</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field two</span><span class="t-ar">خانة تانية</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field three</span><span class="t-ar">خانة تالتة</span></span><i></i></div><div class="pp-mock-btn"><span class="t-en">Submit</span><span class="t-ar">إرسال</span></div></div></div></div></div><div class="pp-field" data-demo="orders-kitchen:kitchen" data-state="todo" data-kind="form"><div class="pp-field-top"><b><span class="t-en">Kitchen form</span><span class="t-ar">فورم المطبخ</span></b><span class="pp-badge"><span class="st st-checking"><span class="t-en">Checking</span><span class="t-ar">بيتشيك</span></span><span class="st st-live"><span class="t-en">Live</span><span class="t-ar">شغّال</span></span><span class="st st-offline"><span class="t-en">Offline</span><span class="t-ar">واقف</span></span></span><span class="todo">TODO</span><span class="hint"><span class="t-en">your n8n form URL</span><span class="t-ar">لينك الفورم من n8n</span></span><a class="pp-open" data-open target="_blank" rel="noopener noreferrer" hidden><span class="t-en">Open live ↗</span><span class="t-ar">افتح اللايف ↗</span></a><button class="pp-retry" type="button" data-retry hidden><span class="t-en">Check again</span><span class="t-ar">جرّب تاني</span></button></div><div class="pp-preview"><div class="pp-chat"><span class="pp-bubble them"></span><span class="pp-bubble us"></span><span class="pp-chat-tag"><span class="t-en">How the chat looks</span><span class="t-ar">شكل المحادثة</span></span></div><div class="pp-formmock"><span class="pp-preview-tag"><span class="t-en">Static preview — the live form is offline right now</span><span class="t-ar">معاينة ثابتة — الفورم اللايف واقف دلوقتي</span></span><div class="pp-mock"><div class="pp-mock-row"><span><span class="t-en">Order number</span><span class="t-ar">رقم الطلب</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Kitchen status</span><span class="t-ar">حالة الطلب في المطبخ</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Note to the customer</span><span class="t-ar">ملاحظة للعميل</span></span><i></i></div><div class="pp-mock-btn"><span class="t-en">Submit</span><span class="t-ar">إرسال</span></div></div></div></div></div><div class="pp-field" data-demo="orders-kitchen:telegram" data-state="todo" data-kind="link"><div class="pp-field-top"><b><span class="t-en">Telegram bot — kitchen alerts</span><span class="t-ar">بوت تليجرام — تنبيهات المطبخ</span></b><span class="pp-badge"><span class="st st-checking"><span class="t-en">Checking</span><span class="t-ar">بيتشيك</span></span><span class="st st-live"><span class="t-en">Live</span><span class="t-ar">شغّال</span></span><span class="st st-offline"><span class="t-en">Offline</span><span class="t-ar">واقف</span></span></span><span class="todo">TODO</span><span class="hint"><span class="t-en">your t.me bot link</span><span class="t-ar">لينك البوت على t.me</span></span><a class="pp-open" data-open target="_blank" rel="noopener noreferrer" hidden><span class="t-en">Open live ↗</span><span class="t-ar">افتح اللايف ↗</span></a><button class="pp-retry" type="button" data-retry hidden><span class="t-en">Check again</span><span class="t-ar">جرّب تاني</span></button></div><div class="pp-preview"><div class="pp-chat"><span class="pp-bubble them"></span><span class="pp-bubble us"></span><span class="pp-chat-tag"><span class="t-en">How the chat looks</span><span class="t-ar">شكل المحادثة</span></span></div><div class="pp-formmock"><span class="pp-preview-tag"><span class="t-en">Static preview — the live form is offline right now</span><span class="t-ar">معاينة ثابتة — الفورم اللايف واقف دلوقتي</span></span><div class="pp-mock"><div class="pp-mock-row"><span><span class="t-en">Field one</span><span class="t-ar">خانة أولى</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field two</span><span class="t-ar">خانة تانية</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field three</span><span class="t-ar">خانة تالتة</span></span><i></i></div><div class="pp-mock-btn"><span class="t-en">Submit</span><span class="t-ar">إرسال</span></div></div></div></div></div></div></div><div class="pp-card pp-reveal"><h3><span class="t-en">Download the workflow</span><span class="t-ar">حمّلي الوورك فلو</span></h3><p><span class="t-en">Clean exports: importable into n8n, with credentials and private ids removed and replaced by labels.</span><span class="t-ar">نسخ نضيفة: تتحمّل على n8n، والـ credentials والـ ids الخاصة متشالة ومستبدلة بأسماء واضحة.</span></p><ul class="pp-dl"><li><a href="downloads/orders-kitchen-dm-orders.json" download><span class="t-en">DM Orders</span><span class="t-ar">طلبات الماسنجر</span><span class="sz">34.5 KB · 21 nodes</span></a></li><li><a href="downloads/orders-kitchen-kitchen.json" download><span class="t-en">Kitchen, Special &amp; Errors</span><span class="t-ar">المطبخ وعرض اليوم والأخطاء</span><span class="sz">20.7 KB · 21 nodes</span></a></li></ul></div></div></section><nav class="pp-pager"><a href="recruitment.html"><span><span class="k"><span class="t-en">Previous project</span><span class="t-ar">المشروع السابق</span></span><span class="t-en">Recruitment pipeline</span><span class="t-ar">خط التوظيف</span></span></a><a href="mozakra.html"><span style="text-align:end"><span class="k"><span class="t-en">Next project</span><span class="t-ar">المشروع التالي</span></span><span class="t-en">Mozakra — quiz platform</span><span class="t-ar">مذكرة — منصة اختبارات</span></span></a></nav></div></main><footer class="pp-foot"><div class="wrap"><p class="muted">© 2026 Sherry Magdy · <a href="../index.html">portfolio</a></p></div></footer><script src="../js/projects/demo-links.js"></script><script src="../js/projects/gallery.js"></script><script src="../js/projects/other-projects.js"></script><script src="../js/projects/netbg.js"></script><script src="../js/projects/chat-demo.js"></script><script src="../js/projects/contact.js"></script><script src="../js/projects/projects.js"></script><script src="../js/projects/lab-data.js"></script><script src="../js/projects/lab.js"></script><script src="../js/projects/lab-scenes.js"></script></body></html>
