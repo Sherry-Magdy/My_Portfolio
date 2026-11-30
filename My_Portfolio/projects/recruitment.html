@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sherry Magdy — Recruitment pipeline</title>
+<meta name="description" content="An application form feeds a Drive folder and a sheet. Every hour the screening workflow reads each new CV, OCRs the scanned ones, extracts the candidate profile with AI, scores it against the role, and sends the invite, the borderline flag, or the polite decline. A third workflow watches the whole pipeline for failures and stuck applications.">
+<meta name="author" content="Sherry Magdy">
+<meta name="theme-color" content="#fdfaff">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="assets/projects.css">
+<link rel="stylesheet" href="assets/lab.css">
+<script>(function(){try{var r=document.documentElement,s=localStorage,q=new URLSearchParams(location.search);
+var t=q.get('theme')||s.getItem('sm-theme'),l=q.get('lang')||s.getItem('sm-lang');
+r.setAttribute('data-theme',t==='dark'?'dark':'light');l=l==='ar'?'ar':'en';r.lang=l;r.dir=l==='ar'?'rtl':'ltr';}catch(e){}})();</script>
+</head>
+<body class="pp"><div class="bg-layer" aria-hidden="true"><span class="glow glow-1"></span><span class="glow glow-2"></span><span class="glow glow-3"></span><canvas id="net"></canvas><span class="grain"></span></div><header class="nav-wrap"><nav class="nav" aria-label="Main"><a class="brand" href="../index.html" aria-label="Sherry Magdy — home"><span class="brand-mark"><svg viewBox="0 0 150 74" role="img" aria-hidden="true"><defs>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/>
+<stop offset=".62" stop-color="#ff6ba8"/><stop offset="1" stop-color="#37d3f0"/></linearGradient></defs>
+<text x="10" y="54" class="sig-text" fill="url(#sg)">SM</text>
+<path d="M12 64c16 6 40 7 60 2 13-3 24-6.6 32-9.6" fill="none" stroke="url(#sg)" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></svg></span><span class="brand-txt">Sherry<em>Magdy</em></span></a><div class="nav-links"><a href="../index.html"><span class="t-en">Back to portfolio</span><span class="t-ar">رجوع للبورتفوليو</span></a><a href="index.html" class="is-active"><span class="t-en">All n8n projects</span><span class="t-ar">كل مشاريع n8n</span></a></div><div class="nav-actions"><button class="icon-btn" id="lang-btn" type="button" aria-label="Switch language" title="English / العربية"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lang-txt" id="lang-txt">عربي</span></button><button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme" title="Light / Dark"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button><a href="../index.html#contact" class="btn btn-primary btn-sm nav-cta"><span class="t-en">Let's talk</span><span class="t-ar">كلّمني</span></a></div></nav></header><main class="pp-main"><div class="wrap"><div class="crumb"><a href="../index.html"><span class="t-en">Portfolio</span><span class="t-ar">البورتفوليو</span></a><span class="sep">/</span><a href="index.html"><span class="t-en">n8n projects</span><span class="t-ar">مشاريع n8n</span></a><span class="sep">/</span><span><span class="t-en">Recruitment pipeline</span><span class="t-ar">خط التوظيف</span></span></div><section class="pp-hero"><p class="pp-num"><span class="dot"></span>04 · n8n</p><h1><span class="t-en">Recruitment pipeline</span><span class="t-ar">خط التوظيف</span></h1><p class="pp-tagline"><span class="t-en">Intake, AI CV screening, and its own error handler</span><span class="t-ar">تقديم، فرز CV بالـ AI، ونظام أخطاء خاص بيه</span></p><p class="pp-lead"><span class="t-en">An application form feeds a Drive folder and a sheet. Every hour the screening workflow reads each new CV, OCRs the scanned ones, extracts the candidate profile with AI, scores it against the role, and sends the invite, the borderline flag, or the polite decline. A third workflow watches the whole pipeline for failures and stuck applications.</span><span class="t-ar">فورم تقديم بيغذّي فولدر درايف وشيت. كل ساعة وورك فلو الفرز بيقرا كل CV جديد، وبيعمل OCR للمسكانر، ويستخرج بيانات المتقدم بالـ AI، ويقيّمه على الوظيفة، ويبعت دعوة إنترفيو أو تحويل للمراجعة أو رفض بلطف. ووورك فلو تالت بيراقب كل الخط للأخطاء والطلبات الواقفة.</span></p><ul class="chips chips-sm"><li>n8n</li><li>LangChain</li><li>Gemini</li><li>Google Sheets</li><li>Google Drive</li><li>Gmail</li></ul></section><ul class="pp-stats pp-reveal"><li class="pp-stat"><strong>3</strong><span><span class="t-en">workflows</span><span class="t-ar">وورك فلو</span></span></li><li class="pp-stat"><strong>59</strong><span><span class="t-en">nodes</span><span class="t-ar">نود</span></span></li><li class="pp-stat"><strong>6</strong><span><span class="t-en">entry points</span><span class="t-ar">نقطة بداية</span></span></li><li class="pp-stat"><strong>7</strong><span><span class="t-en">AI steps</span><span class="t-ar">خطوة AI</span></span></li></ul><div id="pp-story" data-project="recruitment"></div><section class="pp-block pp-reveal" data-tabs><h2><span class="t-en">How the workflow runs</span><span class="t-ar">الوورك فلو بيمشي إزاي</span></h2><div class="pp-tabs" role="tablist"><button class="pp-tab" type="button" role="tab" aria-selected="true" aria-controls="p-recruitment-intake"><span class="t-en">1 · Intake</span><span class="t-ar">١ · التقديم</span><span class="n">11</span></button><button class="pp-tab" type="button" role="tab" aria-selected="false" aria-controls="p-recruitment-screening"><span class="t-en">2 · AI screening</span><span class="t-ar">٢ · الفرز بالـ AI</span><span class="n">30</span></button><button class="pp-tab" type="button" role="tab" aria-selected="false" aria-controls="p-recruitment-errors"><span class="t-en">3 · Error handler</span><span class="t-ar">٣ · معالجة الأخطاء</span><span class="n">18</span></button></div><div class="pp-panel" id="p-recruitment-intake" role="tabpanel"><div class="dg-shell dg"><div class="dg-bar"><div class="dg-title"><span class="t-en">1 · Intake</span><span class="t-ar">١ · التقديم</span><small dir="ltr">11 nodes · 10 links</small></div><button class="dg-btn" data-zoom="out" type="button">−</button><button class="dg-btn" data-zoom="in" type="button">+</button><button class="dg-btn" data-zoom="fit" type="button"><span class="t-en">Fit</span><span class="t-ar">ملاءمة</span></button><button class="dg-btn" data-zoom="reset" type="button">100%</button></div><div class="dg-scroll"><svg class="dg-svg" viewBox="0 0 2132 174" width="2132" height="174" data-w="2132" data-h="174" role="img" aria-label="Recruitment 1 - Intake (Form to Drive)">
+<defs><pattern id="dots-recruitmentintake" width="18" height="18" patternUnits="userSpaceOnUse"><circle class="dots" cx="1.4" cy="1.4" r="1.2"/></pattern><marker id="ar-recruitmentintake" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(255,92,158,.75)"/></marker><marker id="ac-recruitmentintake" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(47,201,232,.75)"/></marker><marker id="ab-recruitmentintake" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(150,160,190,.8)"/></marker></defs>
+<rect width="2132" height="174" fill="url(#dots-recruitmentintake)"/>
+<path class="dg-wire w-main" d="M 204 49 C 234 49, 232 49, 262 49" marker-end="url(#ar-recruitmentintake)"/>
+<path class="dg-wire w-main" d="M 442 49 C 472 49, 470 49, 500 49" marker-end="url(#ar-recruitmentintake)"/>
+<path class="dg-wire w-main" d="M 1156 49 C 1186 49, 1184 49, 1214 49" marker-end="url(#ar-recruitmentintake)"/>
+<path class="dg-wire w-main" d="M 1394 49 C 1424 49, 1422 49, 1452 49" marker-end="url(#ar-recruitmentintake)"/>
+<path class="dg-wire w-alt" d="M 1394 49 C 1424 49, 1422 125, 1452 125" marker-end="url(#ac-recruitmentintake)"/>
+<path class="dg-wire w-main" d="M 918 49 C 948 49, 946 49, 976 49" marker-end="url(#ar-recruitmentintake)"/>
+<path class="dg-wire w-main" d="M 680 49 C 710 49, 708 49, 738 49" marker-end="url(#ar-recruitmentintake)"/>
+<path class="dg-wire w-alt" d="M 680 49 C 710 49, 708 125, 738 125" marker-end="url(#ac-recruitmentintake)"/>
+<path class="dg-wire w-main" d="M 1632 125 C 1662 125, 1660 49, 1690 49" marker-end="url(#ar-recruitmentintake)"/>
+<path class="dg-wire w-main" d="M 1870 49 C 1900 49, 1898 49, 1928 49" marker-end="url(#ar-recruitmentintake)"/>
+<g class="dg-node fam-pink" transform="translate(24,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Apply for a Job</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(262,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="24">Validate</text>
+<text class="dg-label" x="45" y="37">Submission</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(976,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Check Duplicate</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1214,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Already Append?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(738,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="24">Find Previous</text>
+<text class="dg-label" x="45" y="37">Applications</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(500,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Submission Valid?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(738,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h10v12H3zM5.2 5h5.6M5.2 7.6h5.6M5.2 10.2h3.2"/></g>
+<text class="dg-label" x="45" y="24">Show Validation</text>
+<text class="dg-label" x="45" y="37">Errors</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1452,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h10v12H3zM5.2 5h5.6M5.2 7.6h5.6M5.2 10.2h3.2"/></g>
+<text class="dg-label" x="45" y="24">Show Already</text>
+<text class="dg-label" x="45" y="37">Applied</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1690,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Log Application</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1452,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 1.8h6l3.2 3.2v9.2H3.4zM9.2 1.8v3.4h3.4"/></g>
+<text class="dg-label" x="45" y="24">Upload CV to</text>
+<text class="dg-label" x="45" y="37">Drive</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1928,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h10v12H3zM5.2 5h5.6M5.2 7.6h5.6M5.2 10.2h3.2"/></g>
+<text class="dg-label" x="45" y="32">Show Thank You</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+</svg></div><div class="dg-hint"><span class="t-en">Drag to pan · zoom with the buttons</span><span class="t-ar">اسحب للتحريك · زوّم بالأزرار</span></div></div><ul class="pp-bullets"><li><span class="t-en">A form takes the application and validates every field.</span><span class="t-ar">فورم بياخد الطلب وبيتحقق من كل خانة.</span></li><li><span class="t-en">Duplicates are caught before anything is saved.</span><span class="t-ar">التكرار بيتلقط قبل ما أي حاجة تتسجل.</span></li><li><span class="t-en">The CV is uploaded to Drive and the application row is logged in Sheets.</span><span class="t-ar">الـ CV بيترفع على الدرايف وسطر الطلب بيتسجل في الشيت.</span></li><li><span class="t-en">The applicant sees a thank-you page or a clear validation message.</span><span class="t-ar">المتقدم بيشوف صفحة شكر أو رسالة توضيح لو فيه خانة ناقصة.</span></li></ul></div><div class="pp-panel" id="p-recruitment-screening" role="tabpanel" hidden><div class="dg-shell dg"><div class="dg-bar"><div class="dg-title"><span class="t-en">2 · AI screening</span><span class="t-ar">٢ · الفرز بالـ AI</span><small dir="ltr">30 nodes · 34 links</small></div><button class="dg-btn" data-zoom="out" type="button">−</button><button class="dg-btn" data-zoom="in" type="button">+</button><button class="dg-btn" data-zoom="fit" type="button"><span class="t-en">Fit</span><span class="t-ar">ملاءمة</span></button><button class="dg-btn" data-zoom="reset" type="button">100%</button></div><div class="dg-scroll"><svg class="dg-svg" viewBox="0 0 704 2150" width="704" height="2150" data-w="704" data-h="2150" role="img" aria-label="Recruitment 2 - Batch Evaluation (Al Screening)">
+<defs><pattern id="dots-recruitmentscreening" width="18" height="18" patternUnits="userSpaceOnUse"><circle class="dots" cx="1.4" cy="1.4" r="1.2"/></pattern><marker id="ar-recruitmentscreening" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(255,92,158,.75)"/></marker><marker id="ac-recruitmentscreening" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(47,201,232,.75)"/></marker><marker id="ab-recruitmentscreening" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(150,160,190,.8)"/></marker></defs>
+<rect width="704" height="2150" fill="url(#dots-recruitmentscreening)"/>
+<path class="dg-wire w-main" d="M 204 125 C 234 125, 232 49, 262 49" marker-end="url(#ar-recruitmentscreening)"/>
+<path class="dg-wire w-main" d="M 204 49 C 234 49, 232 49, 262 49" marker-end="url(#ar-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 680 49 C 740 101, -36 709, 24 657" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 201 C 264 253, -36 329, 24 277" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 277 C 264 329, -36 405, 24 353" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 277 C 264 329, -36 785, 24 733" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 429 C 264 481, -36 557, 24 505" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 353 C 264 405, -36 557, 24 505" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 505 C 264 557, -36 1317, 24 1265" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-main" d="M 442 49 C 472 49, 470 49, 500 49" marker-end="url(#ar-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 581 C 264 633, -36 253, 24 201" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 581 C 264 633, -36 1393, 24 1341" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 657 C 264 709, -36 633, 24 581" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 733 C 264 785, -36 481, 24 429" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 733 C 264 785, -36 1393, 24 1341" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1113 C 264 1165, -36 1241, 24 1189" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1189 C 264 1241, -36 1697, 24 1645" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1189 C 264 1241, -36 1469, 24 1417" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1265 C 264 1317, -36 1621, 24 1569" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1265 C 264 1317, -36 1393, 24 1341" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1341 C 264 1393, -36 1469, 24 1417" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1417 C 264 1469, -36 1773, 24 1721" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-main" d="M 204 1493 C 352 1493, 352 49, 500 49" marker-end="url(#ar-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1569 C 264 1621, -36 1165, 24 1113" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1569 C 264 1621, -36 1393, 24 1341" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1645 C 264 1697, -36 1849, 24 1797" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1645 C 264 1697, -36 1925, 24 1873" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1645 C 264 1697, -36 2077, 24 2025" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1721 C 264 1773, -36 1545, 24 1493" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1797 C 264 1849, -36 2001, 24 1949" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1873 C 264 1925, -36 2153, 24 2101" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 1949 C 264 2001, -36 2153, 24 2101" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-back" d="M 204 2025 C 264 2077, -36 2153, 24 2101" marker-end="url(#ab-recruitmentscreening)"/>
+<path class="dg-wire w-main" d="M 204 2101 C 352 2101, 352 49, 500 49" marker-end="url(#ar-recruitmentscreening)"/>
+<g class="dg-node fam-pink" transform="translate(24,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Run Batch Now</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Every Hour</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(500,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.4a4.6 4.6 0 0 1 8-1.4M13 9.6a4.6 4.6 0 0 1-8 1.4M11 2.4v3h-3M5 13.6v-3h3"/></g>
+<text class="dg-label" x="45" y="32">Loop Over Items</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(24,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 1.8h6l3.2 3.2v9.2H3.4zM9.2 1.8v3.4h3.4"/></g>
+<text class="dg-label" x="45" y="32">Extract CV Text</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,250)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Readable PDF?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,326)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 4.6h11.2M2.4 11.4h11.2M6 2.8v3.6M10.4 9.6v3.6"/></g>
+<text class="dg-label" x="45" y="32">CV Text (PDF)</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,402)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 4.6h11.2M2.4 11.4h11.2M6 2.8v3.6M10.4 9.6v3.6"/></g>
+<text class="dg-label" x="45" y="32">CV Text (OCR)</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,478)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 4.6h11.2M2.4 11.4h11.2M6 2.8v3.6M10.4 9.6v3.6"/></g>
+<text class="dg-label" x="45" y="24">Prepare</text>
+<text class="dg-label" x="45" y="37">Application</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(262,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="24">Get New</text>
+<text class="dg-label" x="45" y="37">Application</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(24,554)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 1.8h6l3.2 3.2v9.2H3.4zM9.2 1.8v3.4h3.4"/></g>
+<text class="dg-label" x="45" y="32">Download CV</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,630)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 4.6h11.2M2.4 11.4h11.2M6 2.8v3.6M10.4 9.6v3.6"/></g>
+<text class="dg-label" x="45" y="24">Current</text>
+<text class="dg-label" x="45" y="37">Application</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-cyan" transform="translate(24,706)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4l1.7 4.5 4.5 1.7-4.5 1.7L8 13.8 6.3 9.3 1.8 7.6l4.5-1.7z"/></g>
+<text class="dg-label" x="45" y="32">OCR Scanned CV</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-cyan" transform="translate(24,782)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4l1.7 4.5 4.5 1.7-4.5 1.7L8 13.8 6.3 9.3 1.8 7.6l4.5-1.7z"/></g>
+<text class="dg-label" x="45" y="32">Scoring Model</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-cyan" transform="translate(24,858)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4l1.7 4.5 4.5 1.7-4.5 1.7L8 13.8 6.3 9.3 1.8 7.6l4.5-1.7z"/></g>
+<text class="dg-label" x="45" y="32">Profile Model</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-cyan" transform="translate(24,934)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4l1.7 4.5 4.5 1.7-4.5 1.7L8 13.8 6.3 9.3 1.8 7.6l4.5-1.7z"/></g>
+<text class="dg-label" x="45" y="24">Evaluation Schema</text>
+<text class="dg-label" x="45" y="37">(Auto-fix)</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-cyan" transform="translate(24,1010)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4l1.7 4.5 4.5 1.7-4.5 1.7L8 13.8 6.3 9.3 1.8 7.6l4.5-1.7z"/></g>
+<text class="dg-label" x="45" y="32">Fixing Model</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,1086)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="24">Validate</text>
+<text class="dg-label" x="45" y="37">Evaluation</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,1162)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Evaluation Valid?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-cyan" transform="translate(24,1238)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2h10v12H3zM5.2 5h5.6M5.2 7.6h5.6M5.2 10.2h3.2"/></g>
+<text class="dg-label" x="45" y="24">Extract Candidate</text>
+<text class="dg-label" x="45" y="37">Profile</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,1314)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 4.6h11.2M2.4 11.4h11.2M6 2.8v3.6M10.4 9.6v3.6"/></g>
+<text class="dg-label" x="45" y="24">Describe AI</text>
+<text class="dg-label" x="45" y="37">Failure</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,1390)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 4.6h11.2M2.4 11.4h11.2M6 2.8v3.6M10.4 9.6v3.6"/></g>
+<text class="dg-label" x="45" y="24">Manual Review</text>
+<text class="dg-label" x="45" y="37">Info</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,1466)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="24">Notify HR: Manual</text>
+<text class="dg-label" x="45" y="37">Review</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-cyan" transform="translate(24,1542)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4l1.7 4.5 4.5 1.7-4.5 1.7L8 13.8 6.3 9.3 1.8 7.6l4.5-1.7z"/></g>
+<text class="dg-label" x="45" y="32">Score Candidates</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(24,1618)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Desision</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(24,1694)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="24">Marl for Manual</text>
+<text class="dg-label" x="45" y="37">Review</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,1770)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="24">Invite to</text>
+<text class="dg-label" x="45" y="37">interview</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,1846)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="24">Flag Borderline</text>
+<text class="dg-label" x="45" y="37">for HR</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,1922)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="32">Breif HR</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,1998)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="24">Send Polite</text>
+<text class="dg-label" x="45" y="37">Decline (Reject)</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(24,2074)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="24">Save Result to</text>
+<text class="dg-label" x="45" y="37">Sheet</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+</svg></div><div class="dg-hint"><span class="t-en">Drag to pan · zoom with the buttons</span><span class="t-ar">اسحب للتحريك · زوّم بالأزرار</span></div></div><ul class="pp-bullets"><li><span class="t-en">Runs hourly or on demand, looping over every new application.</span><span class="t-ar">بيشتغل كل ساعة أو بالطلب، وبيعدّي على كل طلب جديد.</span></li><li><span class="t-en">Reads PDF text, and falls back to AI OCR when the CV is a scan.</span><span class="t-ar">بيقرا نص الـ PDF، ولو الـ CV مسكانر بيستخدم OCR بالـ AI.</span></li><li><span class="t-en">Extracts the candidate profile and scores it against the role criteria.</span><span class="t-ar">بيستخرج بيانات المتقدم وبيقيّمها على معايير الوظيفة.</span></li><li><span class="t-en">A schema check and auto-fix pass keeps the AI output valid before it is used.</span><span class="t-ar">تشييك على شكل المخرجات مع إصلاح تلقائي قبل ما النتيجة تُستخدم.</span></li><li><span class="t-en">Each candidate goes to interview invite, manual review, or a polite decline.</span><span class="t-ar">كل متقدم بيروح لدعوة إنترفيو، أو مراجعة يدوية، أو رفض بلطف.</span></li></ul></div><div class="pp-panel" id="p-recruitment-errors" role="tabpanel" hidden><div class="dg-shell dg"><div class="dg-bar"><div class="dg-title"><span class="t-en">3 · Error handler</span><span class="t-ar">٣ · معالجة الأخطاء</span><small dir="ltr">18 nodes · 15 links</small></div><button class="dg-btn" data-zoom="out" type="button">−</button><button class="dg-btn" data-zoom="in" type="button">+</button><button class="dg-btn" data-zoom="fit" type="button"><span class="t-en">Fit</span><span class="t-ar">ملاءمة</span></button><button class="dg-btn" data-zoom="reset" type="button">100%</button></div><div class="dg-scroll"><svg class="dg-svg" viewBox="0 0 1656 250" width="1656" height="250" data-w="1656" data-h="250" role="img" aria-label="Recruitment 3 - Error Handler">
+<defs><pattern id="dots-recruitmenterrors" width="18" height="18" patternUnits="userSpaceOnUse"><circle class="dots" cx="1.4" cy="1.4" r="1.2"/></pattern><marker id="ar-recruitmenterrors" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(255,92,158,.75)"/></marker><marker id="ac-recruitmenterrors" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(47,201,232,.75)"/></marker><marker id="ab-recruitmenterrors" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(150,160,190,.8)"/></marker></defs>
+<rect width="1656" height="250" fill="url(#dots-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 442 49 C 472 49, 470 49, 500 49" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 204 49 C 234 49, 232 49, 262 49" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 680 49 C 710 49, 708 49, 738 49" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 1394 49 C 1424 49, 1422 49, 1452 49" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 918 49 C 948 49, 946 49, 976 49" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 1156 49 C 1186 49, 1184 49, 1214 49" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 204 125 C 234 125, 232 125, 262 125" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 442 125 C 472 125, 470 125, 500 125" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 680 125 C 710 125, 708 125, 738 125" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 918 125 C 948 125, 946 125, 976 125" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 442 201 C 472 201, 470 201, 500 201" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 204 201 C 234 201, 232 201, 262 201" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 680 201 C 710 201, 708 201, 738 201" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 918 201 C 948 201, 946 201, 976 201" marker-end="url(#ar-recruitmenterrors)"/>
+<path class="dg-wire w-main" d="M 1156 201 C 1186 201, 1184 125, 1214 125" marker-end="url(#ar-recruitmenterrors)"/>
+<g class="dg-node fam-slate" transform="translate(262,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Classify Error</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14 13H2zM8 6.4v3.2M8 11.2v.1"/></g>
+<text class="dg-label" x="45" y="32">On Workflow Error</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Get Recent Alerts</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1452,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="32">Alert Admin</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1214,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Alert Now</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(738,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Check Throtitle</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(976,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Log Error</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="24">Every Morning 8</text>
+<text class="dg-label" x="45" y="37">AM</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(500,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Build Digest</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(262,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Get Error Log</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(738,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="24">Anything to</text>
+<text class="dg-label" x="45" y="37">Report?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(976,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="32">Send Daily Digest</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(262,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="24">Get Waiting</text>
+<text class="dg-label" x="45" y="37">Applications</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Every 2 Hours</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(500,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="24">Find Stuck</text>
+<text class="dg-label" x="45" y="37">Applications</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(738,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Queue Stuck?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(976,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="32">Heartbeat Alert</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1214,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Log Heartbeat</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+</svg></div><div class="dg-hint"><span class="t-en">Drag to pan · zoom with the buttons</span><span class="t-ar">اسحب للتحريك · زوّم بالأزرار</span></div></div><ul class="pp-bullets"><li><span class="t-en">Any workflow error triggers an immediate alert, throttled so it never spams.</span><span class="t-ar">أي إيرور في أي وورك فلو بيبعت تنبيه فوري، مع منع التكرار.</span></li><li><span class="t-en">An 8am digest summarises everything that failed in the last day.</span><span class="t-ar">كل يوم ٨ الصبح بيتبعت ملخص بكل اللي فشل في اليوم اللي فات.</span></li><li><span class="t-en">Every two hours it looks for applications stuck in the queue.</span><span class="t-ar">كل ساعتين بيدوّر على طلبات واقفة في الطابور.</span></li><li><span class="t-en">All of it is logged to Sheets so the history is visible.</span><span class="t-ar">كله بيتسجل في الشيت عشان التاريخ يفضل واضح.</span></li></ul></div><div class="dg-legend"><span><i class="lg-pink"></i><span class="t-en">trigger or messaging</span><span class="t-ar">تريجر أو مراسلة</span></span><span><i class="lg-cyan"></i><span class="t-en">AI step</span><span class="t-ar">خطوة AI</span></span><span><i class="lg-teal"></i><span class="t-en">data</span><span class="t-ar">داتا</span></span><span><i class="lg-slate"></i><span class="t-en">logic</span><span class="t-ar">منطق</span></span></div><p class="note"><span class="t-en">The diagram is generated from the real n8n export: same nodes, same links. Credentials, file ids, chat ids and keys are stripped from everything on this page.</span><span class="t-ar">المخطط متولّد من ملف الـ n8n الأصلي: نفس النودز ونفس الوصلات. كل الـ credentials والـ ids والمفاتيح متشالة من كل حاجة في الصفحة دي.</span></p></section><div id="pp-shots" data-project="recruitment"></div><section class="pp-block pp-reveal"><div class="pp-two"><div class="pp-card pp-reveal"><h3><span class="t-en">Live demo</span><span class="t-ar">الديمو الحيّ</span></h3><p><span class="t-en">Each link is checked when the page opens. Live links show a green badge and open the real form; if the tunnel is down the card shows a static preview instead. Edit projects/demo-links.js to change a link.</span><span class="t-ar">كل لينك بيتشيك أول ما الصفحة تفتح. لو شغّال بيظهر بادج أخضر ويفتح الفورم الحقيقي، ولو التانل واقف بيظهر مكانه معاينة ثابتة. غيّري اللينكات من projects/demo-links.js.</span></p><div class="pp-fields"><div class="pp-field" data-demo="recruitment:apply" data-state="todo" data-kind="form"><div class="pp-field-top"><b><span class="t-en">Apply (demo form)</span><span class="t-ar">جرّب التقديم</span></b><span class="pp-badge"><span class="st st-checking"><span class="t-en">Checking</span><span class="t-ar">بيتشيك</span></span><span class="st st-live"><span class="t-en">Live</span><span class="t-ar">شغّال</span></span><span class="st st-offline"><span class="t-en">Offline</span><span class="t-ar">واقف</span></span></span><span class="todo">TODO</span><span class="hint"><span class="t-en">your n8n form URL</span><span class="t-ar">لينك الفورم من n8n</span></span><a class="pp-open" data-open target="_blank" rel="noopener noreferrer" hidden><span class="t-en">Open live ↗</span><span class="t-ar">افتح اللايف ↗</span></a><button class="pp-retry" type="button" data-retry hidden><span class="t-en">Check again</span><span class="t-ar">جرّب تاني</span></button></div><div class="pp-preview"><div class="pp-chat"><span class="pp-bubble them"></span><span class="pp-bubble us"></span><span class="pp-chat-tag"><span class="t-en">How the chat looks</span><span class="t-ar">شكل المحادثة</span></span></div><div class="pp-formmock"><span class="pp-preview-tag"><span class="t-en">Static preview — the live form is offline right now</span><span class="t-ar">معاينة ثابتة — الفورم اللايف واقف دلوقتي</span></span><div class="pp-mock"><div class="pp-mock-row"><span><span class="t-en">Full name</span><span class="t-ar">الاسم بالكامل</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Email</span><span class="t-ar">الإيميل</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Phone</span><span class="t-ar">الموبايل</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Role applied for</span><span class="t-ar">الوظيفة المتقدم لها</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Upload CV</span><span class="t-ar">رفع الـ CV</span></span><i></i></div><div class="pp-mock-btn"><span class="t-en">Submit</span><span class="t-ar">إرسال</span></div></div></div></div></div><div class="pp-field" data-demo="recruitment:hr" data-state="todo" data-kind="form"><div class="pp-field-top"><b><span class="t-en">HR sheet</span><span class="t-ar">شيت الـ HR</span></b><span class="pp-badge"><span class="st st-checking"><span class="t-en">Checking</span><span class="t-ar">بيتشيك</span></span><span class="st st-live"><span class="t-en">Live</span><span class="t-ar">شغّال</span></span><span class="st st-offline"><span class="t-en">Offline</span><span class="t-ar">واقف</span></span></span><span class="todo">TODO</span><span class="hint"><span class="t-en">your results sheet link</span><span class="t-ar">لينك شيت النتايج</span></span><a class="pp-open" data-open target="_blank" rel="noopener noreferrer" hidden><span class="t-en">Open live ↗</span><span class="t-ar">افتح اللايف ↗</span></a><button class="pp-retry" type="button" data-retry hidden><span class="t-en">Check again</span><span class="t-ar">جرّب تاني</span></button></div><div class="pp-preview"><div class="pp-chat"><span class="pp-bubble them"></span><span class="pp-bubble us"></span><span class="pp-chat-tag"><span class="t-en">How the chat looks</span><span class="t-ar">شكل المحادثة</span></span></div><div class="pp-formmock"><span class="pp-preview-tag"><span class="t-en">Static preview — the live form is offline right now</span><span class="t-ar">معاينة ثابتة — الفورم اللايف واقف دلوقتي</span></span><div class="pp-mock"><div class="pp-mock-row"><span><span class="t-en">Field one</span><span class="t-ar">خانة أولى</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field two</span><span class="t-ar">خانة تانية</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field three</span><span class="t-ar">خانة تالتة</span></span><i></i></div><div class="pp-mock-btn"><span class="t-en">Submit</span><span class="t-ar">إرسال</span></div></div></div></div></div></div></div><div class="pp-card pp-reveal"><h3><span class="t-en">Download the workflow</span><span class="t-ar">حمّلي الوورك فلو</span></h3><p><span class="t-en">Clean exports: importable into n8n, with credentials and private ids removed and replaced by labels.</span><span class="t-ar">نسخ نضيفة: تتحمّل على n8n، والـ credentials والـ ids الخاصة متشالة ومستبدلة بأسماء واضحة.</span></p><ul class="pp-dl"><li><a href="downloads/recruitment-intake.json" download><span class="t-en">1 · Intake</span><span class="t-ar">١ · التقديم</span><span class="sz">13.9 KB · 11 nodes</span></a></li><li><a href="downloads/recruitment-screening.json" download><span class="t-en">2 · AI screening</span><span class="t-ar">٢ · الفرز بالـ AI</span><span class="sz">52.9 KB · 30 nodes</span></a></li><li><a href="downloads/recruitment-errors.json" download><span class="t-en">3 · Error handler</span><span class="t-ar">٣ · معالجة الأخطاء</span><span class="sz">28.4 KB · 18 nodes</span></a></li></ul></div></div></section><nav class="pp-pager"><a href="pharmacy.html"><span><span class="k"><span class="t-en">Previous project</span><span class="t-ar">المشروع السابق</span></span><span class="t-en">Pharmacy assistant</span><span class="t-ar">مساعد الصيدلية</span></span></a><a href="orders-kitchen.html"><span style="text-align:end"><span class="k"><span class="t-en">Next project</span><span class="t-ar">المشروع التالي</span></span><span class="t-en">Orders &amp; Kitchen</span><span class="t-ar">الطلبات والمطبخ</span></span></a></nav></div></main><footer class="pp-foot"><div class="wrap"><p class="muted">© 2026 Sherry Magdy · <a href="../index.html">portfolio</a></p></div></footer><script src="assets/demo-links.js"></script><script src="assets/gallery.js"></script><script src="assets/other-projects.js"></script><script src="assets/netbg.js"></script><script src="assets/contact.js"></script><script src="assets/projects.js"></script><script src="assets/lab-data.js"></script><script src="assets/lab.js"></script><script src="assets/lab-scenes.js"></script></body></html>
