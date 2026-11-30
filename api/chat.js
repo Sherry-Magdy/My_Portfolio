@@ -53,7 +53,7 @@ async function complete(key, messages, opts) {
   const tries = [];
   MODELS.forEach((model) => {
     if (o.maxTokens === false) tries.push({ model, body: { model, messages } });
-    else tries.push({ model, body: { model, messages, max_completion_tokens: o.maxTokens || 400 } });
+    else tries.push({ model, body: { model, messages, max_completion_tokens: o.maxTokens || 300 } });
   });
 
   let last = { status: 0, detail: "", model: MODELS[0] };
@@ -188,7 +188,7 @@ module.exports = async function handler(req, res) {
     { role: "user", content: message }
   ];
 
-  const result = await complete(key, messages, { maxTokens: 400 });
+  const result = await complete(key, messages, { maxTokens: 300 });
 
   if (result.ok) {
     res.setHeader("X-Chat-Model", result.model);
