@@ -16,7 +16,7 @@ window.PP_DEMO = {
   },
   "mozakra": {
     "quiz": "https://iciness-islamic-unbounded.ngrok-free.dev/webhook/mozakra-quiz", // student quiz page (needs ?quiz=..&t=.. from the email)
-    "teacher": ""     // teacher dashboard or sheet
+    "teacher": "https://docs.google.com/spreadsheets/d/17VqmBOqD9q6_sJekV79E39skaUs7zOdlqt84ryPRycQ/edit?usp=sharing"     // teacher dashboard or sheet
   },
   "pharmacy": {
     "whatsapp": "https://wa.me/15551717278",   // WhatsApp link
@@ -24,6 +24,6 @@ window.PP_DEMO = {
   },
   "recruitment": {
     "apply": "https://iciness-islamic-unbounded.ngrok-free.dev/form/8416c400-af44-436c-90d4-0d623dbf1d98",
-    "hr": ""          // HR results sheet
+    "hr": "https://docs.google.com/spreadsheets/d/1Ib_IBacxJOKsQwJVnuqcqW7fjFf9KmpHm2WYnMGELPI/edit?usp=sharing"          // HR results sheet
   }
 };
