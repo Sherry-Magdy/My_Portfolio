@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sherry Magdy — Mozakra — quiz platform</title>
+<meta name="description" content="The teacher drops a lecture PDF in Google Drive. The workflow reads it, writes questions with AI, and emails every student a quiz link. Answers are graded the moment they submit, and the result page opens in the browser.">
+<meta name="author" content="Sherry Magdy">
+<meta name="theme-color" content="#fdfaff">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Great+Vibes&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<link rel="stylesheet" href="assets/projects.css">
+<link rel="stylesheet" href="assets/lab.css">
+<script>(function(){try{var r=document.documentElement,s=localStorage,q=new URLSearchParams(location.search);
+var t=q.get('theme')||s.getItem('sm-theme'),l=q.get('lang')||s.getItem('sm-lang');
+r.setAttribute('data-theme',t==='dark'?'dark':'light');l=l==='ar'?'ar':'en';r.lang=l;r.dir=l==='ar'?'rtl':'ltr';}catch(e){}})();</script>
+</head>
+<body class="pp"><div class="bg-layer" aria-hidden="true"><span class="glow glow-1"></span><span class="glow glow-2"></span><span class="glow glow-3"></span><canvas id="net"></canvas><span class="grain"></span></div><header class="nav-wrap"><nav class="nav" aria-label="Main"><a class="brand" href="../index.html" aria-label="Sherry Magdy — home"><span class="brand-mark"><svg viewBox="0 0 150 74" role="img" aria-hidden="true"><defs>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d8b"/>
+<stop offset=".62" stop-color="#ff6ba8"/><stop offset="1" stop-color="#37d3f0"/></linearGradient></defs>
+<text x="10" y="54" class="sig-text" fill="url(#sg)">SM</text>
+<path d="M12 64c16 6 40 7 60 2 13-3 24-6.6 32-9.6" fill="none" stroke="url(#sg)" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></svg></span><span class="brand-txt">Sherry<em>Magdy</em></span></a><div class="nav-links"><a href="../index.html"><span class="t-en">Back to portfolio</span><span class="t-ar">رجوع للبورتفوليو</span></a><a href="index.html" class="is-active"><span class="t-en">All n8n projects</span><span class="t-ar">كل مشاريع n8n</span></a></div><div class="nav-actions"><button class="icon-btn" id="lang-btn" type="button" aria-label="Switch language" title="English / العربية"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="lang-txt" id="lang-txt">عربي</span></button><button class="icon-btn" id="theme-btn" type="button" aria-label="Switch theme" title="Light / Dark"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button><a href="../index.html#contact" class="btn btn-primary btn-sm nav-cta"><span class="t-en">Let's talk</span><span class="t-ar">كلّمني</span></a></div></nav></header><main class="pp-main"><div class="wrap"><div class="crumb"><a href="../index.html"><span class="t-en">Portfolio</span><span class="t-ar">البورتفوليو</span></a><span class="sep">/</span><a href="index.html"><span class="t-en">n8n projects</span><span class="t-ar">مشاريع n8n</span></a><span class="sep">/</span><span><span class="t-en">Mozakra — quiz platform</span><span class="t-ar">مذكرة — منصة اختبارات</span></span></div><section class="pp-hero"><p class="pp-num"><span class="dot"></span>02 · n8n</p><h1><span class="t-en">Mozakra — quiz platform</span><span class="t-ar">مذكرة — منصة اختبارات</span></h1><p class="pp-tagline"><span class="t-en">AI quizzes generated from lecture PDFs</span><span class="t-ar">اختبارات بتتولد بالـ AI من محاضرات PDF</span></p><p class="pp-lead"><span class="t-en">The teacher drops a lecture PDF in Google Drive. The workflow reads it, writes questions with AI, and emails every student a quiz link. Answers are graded the moment they submit, and the result page opens in the browser.</span><span class="t-ar">المدرّس بيرفع محاضرة PDF على الدرايف. الوورك فلو بيقراها، وبيولّد أسئلة بالـ AI، وبيبعت لكل طالب لينك الاختبار على الإيميل. الإجابات بتتصحح لحظة الإرسال، وصفحة النتيجة بتفتح في المتصفح.</span></p><ul class="chips chips-sm"><li>n8n</li><li>Gemini</li><li>Google Drive</li><li>Google Docs</li><li>Gmail</li><li>Webhooks</li></ul></section><ul class="pp-stats pp-reveal"><li class="pp-stat"><strong>2</strong><span><span class="t-en">workflows</span><span class="t-ar">وورك فلو</span></span></li><li class="pp-stat"><strong>62</strong><span><span class="t-en">nodes</span><span class="t-ar">نود</span></span></li><li class="pp-stat"><strong>9</strong><span><span class="t-en">entry points</span><span class="t-ar">نقطة بداية</span></span></li><li class="pp-stat"><strong>1</strong><span><span class="t-en">AI steps</span><span class="t-ar">خطوة AI</span></span></li></ul><div id="pp-story" data-project="mozakra"></div><section class="pp-block pp-reveal" data-tabs><h2><span class="t-en">How the workflow runs</span><span class="t-ar">الوورك فلو بيمشي إزاي</span></h2><div class="pp-tabs" role="tablist"><button class="pp-tab" type="button" role="tab" aria-selected="true" aria-controls="p-mozakra-teacher"><span class="t-en">Teacher side</span><span class="t-ar">ناحية المدرّس</span><span class="n">36</span></button><button class="pp-tab" type="button" role="tab" aria-selected="false" aria-controls="p-mozakra-student"><span class="t-en">Student side</span><span class="t-ar">ناحية الطالب</span><span class="n">26</span></button></div><div class="pp-panel" id="p-mozakra-teacher" role="tabpanel"><div class="dg-shell dg"><div class="dg-bar"><div class="dg-title"><span class="t-en">Teacher side</span><span class="t-ar">ناحية المدرّس</span><small dir="ltr">36 nodes · 33 links</small></div><button class="dg-btn" data-zoom="out" type="button">−</button><button class="dg-btn" data-zoom="in" type="button">+</button><button class="dg-btn" data-zoom="fit" type="button"><span class="t-en">Fit</span><span class="t-ar">ملاءمة</span></button><button class="dg-btn" data-zoom="reset" type="button">100%</button></div><div class="dg-scroll"><svg class="dg-svg" viewBox="0 0 4750 326" width="4750" height="326" data-w="4750" data-h="326" role="img" aria-label="Teacher Side">
+<defs><pattern id="dots-mozakrateacher" width="18" height="18" patternUnits="userSpaceOnUse"><circle class="dots" cx="1.4" cy="1.4" r="1.2"/></pattern><marker id="ar-mozakrateacher" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(255,92,158,.75)"/></marker><marker id="ac-mozakrateacher" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(47,201,232,.75)"/></marker><marker id="ab-mozakrateacher" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(150,160,190,.8)"/></marker></defs>
+<rect width="4750" height="326" fill="url(#dots-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 204 49 C 234 49, 232 49, 262 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 442 49 C 472 49, 470 125, 500 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-alt" d="M 442 49 C 472 49, 470 49, 500 49" marker-end="url(#ac-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 1394 49 C 1424 49, 1422 49, 1452 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 1632 49 C 1662 49, 1660 49, 1690 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 1870 49 C 1900 49, 1898 49, 1928 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 2108 49 C 2138 49, 2136 49, 2166 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 2346 49 C 2376 49, 2374 49, 2404 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 2584 49 C 2614 49, 2612 49, 2642 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 2822 49 C 2852 49, 2850 49, 2880 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 3060 49 C 3090 49, 3088 49, 3118 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 3298 49 C 3328 49, 3326 49, 3356 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 3536 49 C 3566 49, 3564 49, 3594 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 3536 49 C 3566 49, 3564 125, 3594 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 3774 49 C 3804 49, 3802 49, 3832 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 4012 49 C 4042 49, 4040 49, 4070 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 4250 49 C 4280 49, 4278 49, 4308 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 4488 49 C 4518 49, 4516 49, 4546 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 3774 125 C 3804 125, 3802 125, 3832 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 442 201 C 472 201, 470 277, 500 277" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 680 277 C 710 277, 708 201, 738 201" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 918 201 C 948 201, 946 201, 976 201" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 1156 201 C 1186 201, 1184 125, 1214 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 1394 125 C 1424 125, 1422 125, 1452 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 1632 125 C 1662 125, 1660 125, 1690 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 204 125 C 234 125, 232 125, 262 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 442 125 C 472 125, 470 201, 500 201" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 680 201 C 710 201, 708 125, 738 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 918 125 C 948 125, 946 125, 976 125" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 680 125 C 710 125, 708 49, 738 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 918 49 C 948 49, 946 49, 976 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 1156 49 C 1186 49, 1184 49, 1214 49" marker-end="url(#ar-mozakrateacher)"/>
+<path class="dg-wire w-main" d="M 204 201 C 234 201, 232 201, 262 201" marker-end="url(#ar-mozakrateacher)"/>
+<g class="dg-node fam-pink" transform="translate(24,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">New Lecture</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(262,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Is PDF?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1214,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 1.8h6l3.2 3.2v9.2H3.4zM9.2 1.8v3.4h3.4"/></g>
+<text class="dg-label" x="45" y="32">Download Lecture</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1452,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 1.8h6l3.2 3.2v9.2H3.4zM9.2 1.8v3.4h3.4"/></g>
+<text class="dg-label" x="45" y="32">Extract Text</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1690,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Build AI Prompt</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1928,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.4l1.7 4.5 4.5 1.7-4.5 1.7L8 13.8 6.3 9.3 1.8 7.6l4.5-1.7z"/></g>
+<text class="dg-label" x="45" y="32">AI Make Questions</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(2166,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Check Questions</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(2404,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Study Pack Text</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(2642,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.6h5.2L12.6 5v9.4H4zM9 1.6V5h3.4M5.8 8h5M5.8 10.4h5"/></g>
+<text class="dg-label" x="45" y="32">Create Study Doc</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(2880,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.6h5.2L12.6 5v9.4H4zM9 1.6V5h3.4M5.8 8h5M5.8 10.4h5"/></g>
+<text class="dg-label" x="45" y="32">Write Study Doc</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(3118,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Lecture Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(3356,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Save Lecture</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(3594,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Question Rows</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(3832,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Save Questions</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(4070,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Students</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(4308,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Card Rows</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(4546,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Save Cards</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(3594,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Settings</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(3832,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="32">Email Teacher</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(262,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Report Settings</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,250)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Report Students</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(738,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Report Quizzes</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(976,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Report Cards</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1214,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Report Questions</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1452,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Weekly Report</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1690,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="32">Email Report</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2 14 13H2zM8 6.4v3.2M8 11.2v.1"/></g>
+<text class="dg-label" x="45" y="32">Error Trigger</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(262,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Error Row</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Log Error</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(738,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Alert Settings</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(976,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="32">Email Alert</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(500,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 2.4h6.8l2.2 2.2v6.8l-2.2 2.2H4.6l-2.2-2.2V4.6z"/></g>
+<text class="dg-label" x="45" y="32">Not a PDF</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Lectures</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(738,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Check Duplicate</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(976,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">New Lecture?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="24">Every Friday</text>
+<text class="dg-label" x="45" y="37">4:00pm</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+</svg></div><div class="dg-hint"><span class="t-en">Drag to pan · zoom with the buttons</span><span class="t-ar">اسحب للتحريك · زوّم بالأزرار</span></div></div><ul class="pp-bullets"><li><span class="t-en">A new PDF in the lecture folder starts the flow, with a duplicate check.</span><span class="t-ar">أي PDF جديد في فولدر المحاضرات بيبدأ الوورك فلو، مع تشييك على التكرار.</span></li><li><span class="t-en">Text is extracted, then AI writes the questions and a study pack.</span><span class="t-ar">النص بيتستخرج، وبعدها الـ AI بيكتب الأسئلة وملخص للمذاكرة.</span></li><li><span class="t-en">A study doc is created in Google Docs and everything is saved to Sheets.</span><span class="t-ar">بيتعمل ملف مذاكرة على Google Docs وكل حاجة بتتسجل في الشيت.</span></li><li><span class="t-en">A weekly report on students, quizzes, cards and questions is emailed to the teacher.</span><span class="t-ar">تقرير أسبوعي عن الطلبة والاختبارات والكروت والأسئلة بيوصل للمدرّس على الإيميل.</span></li><li><span class="t-en">Errors are logged and escalated by email instead of failing silently.</span><span class="t-ar">الأخطاء بتتسجل وبتتبعت على الإيميل بدل ما تفشل من غير ما حد يعرف.</span></li></ul></div><div class="pp-panel" id="p-mozakra-student" role="tabpanel" hidden><div class="dg-shell dg"><div class="dg-bar"><div class="dg-title"><span class="t-en">Student side</span><span class="t-ar">ناحية الطالب</span><small dir="ltr">26 nodes · 23 links</small></div><button class="dg-btn" data-zoom="out" type="button">−</button><button class="dg-btn" data-zoom="in" type="button">+</button><button class="dg-btn" data-zoom="fit" type="button"><span class="t-en">Fit</span><span class="t-ar">ملاءمة</span></button><button class="dg-btn" data-zoom="reset" type="button">100%</button></div><div class="dg-scroll"><svg class="dg-svg" viewBox="0 0 2608 250" width="2608" height="250" data-w="2608" data-h="250" role="img" aria-label="Student Side">
+<defs><pattern id="dots-mozakrastudent" width="18" height="18" patternUnits="userSpaceOnUse"><circle class="dots" cx="1.4" cy="1.4" r="1.2"/></pattern><marker id="ar-mozakrastudent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(255,92,158,.75)"/></marker><marker id="ac-mozakrastudent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(47,201,232,.75)"/></marker><marker id="ab-mozakrastudent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="rgba(150,160,190,.8)"/></marker></defs>
+<rect width="2608" height="250" fill="url(#dots-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 204 49 C 234 49, 232 49, 262 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 442 49 C 472 49, 470 49, 500 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 680 49 C 710 49, 708 49, 738 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 918 49 C 948 49, 946 49, 976 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 1156 49 C 1186 49, 1184 49, 1214 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 1394 49 C 1424 49, 1422 49, 1452 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 1632 49 C 1662 49, 1660 49, 1690 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 1870 49 C 1900 49, 1898 49, 1928 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 204 125 C 234 125, 232 125, 262 125" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 442 125 C 472 125, 470 125, 500 125" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 680 125 C 710 125, 708 125, 738 125" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 918 125 C 948 125, 946 125, 976 125" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 204 201 C 234 201, 232 201, 262 201" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 442 201 C 472 201, 470 201, 500 201" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 680 201 C 710 201, 708 201, 738 201" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 918 201 C 948 201, 946 201, 976 201" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 1156 201 C 1186 201, 1184 125, 1214 125" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 1394 125 C 1424 125, 1422 125, 1452 125" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-alt" d="M 1394 125 C 1424 125, 1422 201, 1452 201" marker-end="url(#ac-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 1632 125 C 1662 125, 1660 125, 1690 125" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 1870 125 C 1900 125, 1898 125, 1928 125" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 2108 125 C 2138 125, 2136 49, 2166 49" marker-end="url(#ar-mozakrastudent)"/>
+<path class="dg-wire w-main" d="M 2346 49 C 2376 49, 2374 49, 2404 49" marker-end="url(#ar-mozakrastudent)"/>
+<g class="dg-node fam-pink" transform="translate(24,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="24">Every Morning</text>
+<text class="dg-label" x="45" y="37">7:00</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(262,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Settings</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Students</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(738,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Cards</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(976,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Read Questions</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1214,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Plan Quizzes</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1452,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.4h12v9.2H2zM2.4 4l5.6 4.6L13.6 4"/></g>
+<text class="dg-label" x="45" y="32">Email Quiz</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1690,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Quiz Rows</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1928,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Save Quizzes</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Open Quiz</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(262,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Find Quiz</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Quiz Bank</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(738,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Load Quiz</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(976,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Send Quiz Page</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(24,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Submit Answers</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(262,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Submitted Quiz</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(500,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Answer Key</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(738,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Quiz Cards</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(976,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Grade</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1214,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h4.2l2.6-4.4h4.6M6.2 8l2.6 4.4H13"/></g>
+<text class="dg-label" x="45" y="32">Graded OK?</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1452,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Card Updates</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(1690,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Update Cards</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-slate" transform="translate(1928,98)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 4.6 2.2 8l3.2 3.4M10.6 4.6 13.8 8l-3.2 3.4"/></g>
+<text class="dg-label" x="45" y="32">Quiz Done</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-teal" transform="translate(2166,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6.4h12M2 9.8h12M6 3v10"/></g>
+<text class="dg-label" x="45" y="32">Update Quiz</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(2404,22)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Send Result Page</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+<g class="dg-node fam-pink" transform="translate(1452,174)">
+<rect class="nb" width="180" height="54" rx="14"/>
+<rect class="acc" x="0" y="11" width="3" height="32" rx="1.5"/>
+<rect class="ic-bg" x="11" y="13" width="26" height="26" rx="8"/>
+<g class="ic" transform="translate(16,18) scale(1.0)" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 3.5 9.2h4L7 14.5 12.5 6.6h-4z"/></g>
+<text class="dg-label" x="45" y="32">Send Result Page1</text>
+<circle class="dg-port" cx="0" cy="27" r="3.6"/>
+<circle class="dg-port" cx="180" cy="27" r="3.6"/>
+</g>
+</svg></div><div class="dg-hint"><span class="t-en">Drag to pan · zoom with the buttons</span><span class="t-ar">اسحب للتحريك · زوّم بالأزرار</span></div></div><ul class="pp-bullets"><li><span class="t-en">A 7am schedule emails each student the quiz link for the day.</span><span class="t-ar">شيدول ٧ الصبح بيبعت لكل طالب لينك اختبار اليوم.</span></li><li><span class="t-en">Two webhooks serve the quiz page and receive the submitted answers.</span><span class="t-ar">ويب هوكين: واحد بيقدّم صفحة الاختبار والتاني بيستقبل الإجابات.</span></li><li><span class="t-en">Answers are graded against the answer key stored in Sheets.</span><span class="t-ar">الإجابات بتتصحح على مفتاح الإجابة المحفوظ في الشيت.</span></li><li><span class="t-en">Cards and quiz status are updated, then the result page is returned.</span><span class="t-ar">الكروت وحالة الاختبار بيتحدّثوا، وبعدها صفحة النتيجة بترجع للطالب.</span></li></ul></div><div class="dg-legend"><span><i class="lg-pink"></i><span class="t-en">trigger or messaging</span><span class="t-ar">تريجر أو مراسلة</span></span><span><i class="lg-cyan"></i><span class="t-en">AI step</span><span class="t-ar">خطوة AI</span></span><span><i class="lg-teal"></i><span class="t-en">data</span><span class="t-ar">داتا</span></span><span><i class="lg-slate"></i><span class="t-en">logic</span><span class="t-ar">منطق</span></span></div><p class="note"><span class="t-en">The diagram is generated from the real n8n export: same nodes, same links. Credentials, file ids, chat ids and keys are stripped from everything on this page.</span><span class="t-ar">المخطط متولّد من ملف الـ n8n الأصلي: نفس النودز ونفس الوصلات. كل الـ credentials والـ ids والمفاتيح متشالة من كل حاجة في الصفحة دي.</span></p></section><div id="pp-shots" data-project="mozakra"></div><section class="pp-block pp-reveal"><div class="pp-two"><div class="pp-card pp-reveal"><h3><span class="t-en">Live demo</span><span class="t-ar">الديمو الحيّ</span></h3><p><span class="t-en">Each link is checked when the page opens. Live links show a green badge and open the real form; if the tunnel is down the card shows a static preview instead. Edit projects/demo-links.js to change a link.</span><span class="t-ar">كل لينك بيتشيك أول ما الصفحة تفتح. لو شغّال بيظهر بادج أخضر ويفتح الفورم الحقيقي، ولو التانل واقف بيظهر مكانه معاينة ثابتة. غيّري اللينكات من projects/demo-links.js.</span></p><div class="pp-fields"><div class="pp-field" data-demo="mozakra:quiz" data-state="todo" data-kind="form"><div class="pp-field-top"><b><span class="t-en">Take a quiz</span><span class="t-ar">جرّب اختبار</span></b><span class="pp-badge"><span class="st st-checking"><span class="t-en">Checking</span><span class="t-ar">بيتشيك</span></span><span class="st st-live"><span class="t-en">Live</span><span class="t-ar">شغّال</span></span><span class="st st-offline"><span class="t-en">Offline</span><span class="t-ar">واقف</span></span></span><span class="todo">TODO</span><span class="hint"><span class="t-en">your quiz webhook URL</span><span class="t-ar">لينك الويب هوك بتاع الاختبار</span></span><a class="pp-open" data-open target="_blank" rel="noopener noreferrer" hidden><span class="t-en">Open live ↗</span><span class="t-ar">افتح اللايف ↗</span></a><button class="pp-retry" type="button" data-retry hidden><span class="t-en">Check again</span><span class="t-ar">جرّب تاني</span></button></div><div class="pp-preview"><div class="pp-chat"><span class="pp-bubble them"></span><span class="pp-bubble us"></span><span class="pp-chat-tag"><span class="t-en">How the chat looks</span><span class="t-ar">شكل المحادثة</span></span></div><div class="pp-formmock"><span class="pp-preview-tag"><span class="t-en">Static preview — the live form is offline right now</span><span class="t-ar">معاينة ثابتة — الفورم اللايف واقف دلوقتي</span></span><div class="pp-mock"><div class="pp-mock-row"><span><span class="t-en">Field one</span><span class="t-ar">خانة أولى</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field two</span><span class="t-ar">خانة تانية</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field three</span><span class="t-ar">خانة تالتة</span></span><i></i></div><div class="pp-mock-btn"><span class="t-en">Submit</span><span class="t-ar">إرسال</span></div></div></div></div></div><div class="pp-field" data-demo="mozakra:teacher" data-state="todo" data-kind="form"><div class="pp-field-top"><b><span class="t-en">Teacher dashboard</span><span class="t-ar">لوحة المدرّس</span></b><span class="pp-badge"><span class="st st-checking"><span class="t-en">Checking</span><span class="t-ar">بيتشيك</span></span><span class="st st-live"><span class="t-en">Live</span><span class="t-ar">شغّال</span></span><span class="st st-offline"><span class="t-en">Offline</span><span class="t-ar">واقف</span></span></span><span class="todo">TODO</span><span class="hint"><span class="t-en">your sheet or dashboard link</span><span class="t-ar">لينك الشيت أو الداشبورد</span></span><a class="pp-open" data-open target="_blank" rel="noopener noreferrer" hidden><span class="t-en">Open live ↗</span><span class="t-ar">افتح اللايف ↗</span></a><button class="pp-retry" type="button" data-retry hidden><span class="t-en">Check again</span><span class="t-ar">جرّب تاني</span></button></div><div class="pp-preview"><div class="pp-chat"><span class="pp-bubble them"></span><span class="pp-bubble us"></span><span class="pp-chat-tag"><span class="t-en">How the chat looks</span><span class="t-ar">شكل المحادثة</span></span></div><div class="pp-formmock"><span class="pp-preview-tag"><span class="t-en">Static preview — the live form is offline right now</span><span class="t-ar">معاينة ثابتة — الفورم اللايف واقف دلوقتي</span></span><div class="pp-mock"><div class="pp-mock-row"><span><span class="t-en">Field one</span><span class="t-ar">خانة أولى</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field two</span><span class="t-ar">خانة تانية</span></span><i></i></div><div class="pp-mock-row"><span><span class="t-en">Field three</span><span class="t-ar">خانة تالتة</span></span><i></i></div><div class="pp-mock-btn"><span class="t-en">Submit</span><span class="t-ar">إرسال</span></div></div></div></div></div></div></div><div class="pp-card pp-reveal"><h3><span class="t-en">Download the workflow</span><span class="t-ar">حمّلي الوورك فلو</span></h3><p><span class="t-en">Clean exports: importable into n8n, with credentials and private ids removed and replaced by labels.</span><span class="t-ar">نسخ نضيفة: تتحمّل على n8n، والـ credentials والـ ids الخاصة متشالة ومستبدلة بأسماء واضحة.</span></p><ul class="pp-dl"><li><a href="downloads/mozakra-teacher.json" download><span class="t-en">Teacher side</span><span class="t-ar">ناحية المدرّس</span><span class="sz">39.9 KB · 36 nodes</span></a></li><li><a href="downloads/mozakra-student.json" download><span class="t-en">Student side</span><span class="t-ar">ناحية الطالب</span><span class="sz">33.1 KB · 26 nodes</span></a></li></ul></div></div></section><nav class="pp-pager"><a href="orders-kitchen.html"><span><span class="k"><span class="t-en">Previous project</span><span class="t-ar">المشروع السابق</span></span><span class="t-en">Orders &amp; Kitchen</span><span class="t-ar">الطلبات والمطبخ</span></span></a><a href="pharmacy.html"><span style="text-align:end"><span class="k"><span class="t-en">Next project</span><span class="t-ar">المشروع التالي</span></span><span class="t-en">Pharmacy assistant</span><span class="t-ar">مساعد الصيدلية</span></span></a></nav></div></main><footer class="pp-foot"><div class="wrap"><p class="muted">© 2026 Sherry Magdy · <a href="../index.html">portfolio</a></p></div></footer><script src="assets/demo-links.js"></script><script src="assets/gallery.js"></script><script src="assets/other-projects.js"></script><script src="assets/netbg.js"></script><script src="assets/quiz-demo.js"></script><script src="assets/contact.js"></script><script src="assets/projects.js"></script><script src="assets/lab-data.js"></script><script src="assets/lab.js"></script><script src="assets/lab-scenes.js"></script></body></html>
