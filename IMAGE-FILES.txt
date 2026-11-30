@@ -1,0 +1,49 @@
+Image files the site needs (case-sensitive, exactly these paths):
+
+assets/img/ (8 files)
+  assets/img/cert-akhnaton.jpg
+  assets/img/cert-huawei.jpg
+  assets/img/cert-iti.jpg
+  assets/img/cert-nti.jpg
+  assets/img/favicon.png
+  assets/img/logo-s.jpg
+  assets/img/n8n-projects.jpg
+  assets/img/sherry.jpg
+
+projects/assets/gallery/ (31 files)
+  projects/assets/gallery/mozakra/drive.jpg
+  projects/assets/gallery/mozakra/error.jpg
+  projects/assets/gallery/mozakra/student.jpg
+  projects/assets/gallery/mozakra/teacher.jpg
+  projects/assets/gallery/mozakra/tracker.jpg
+  projects/assets/gallery/orders-kitchen/dm-orders.jpg
+  projects/assets/gallery/orders-kitchen/instagram.jpg
+  projects/assets/gallery/orders-kitchen/kitchen.jpg
+  projects/assets/gallery/other/hacker-news-output.jpg
+  projects/assets/gallery/other/hacker-news.jpg
+  projects/assets/gallery/other/hr-policy-output.jpg
+  projects/assets/gallery/other/hr-policy.jpg
+  projects/assets/gallery/other/job-alert.jpg
+  projects/assets/gallery/other/linkedin.jpg
+  projects/assets/gallery/other/rsvp.jpg
+  projects/assets/gallery/other/student-results-output.jpg
+  projects/assets/gallery/other/student-results.jpg
+  projects/assets/gallery/other/support.jpg
+  projects/assets/gallery/other/telegram-q.jpg
+  projects/assets/gallery/other/weather-output.jpg
+  projects/assets/gallery/other/weather.jpg
+  projects/assets/gallery/pharmacy/expiry.jpg
+  projects/assets/gallery/pharmacy/requests.jpg
+  projects/assets/gallery/pharmacy/sheet.jpg
+  projects/assets/gallery/pharmacy/telegram.jpg
+  projects/assets/gallery/pharmacy/whatsapp.jpg
+  projects/assets/gallery/recruitment/applications.jpg
+  projects/assets/gallery/recruitment/drive-cvs.jpg
+  projects/assets/gallery/recruitment/eval.jpg
+  projects/assets/gallery/recruitment/intake.jpg
+  projects/assets/gallery/recruitment/invite.jpg
+
+Total: 39 images. The whole package is 80 files.
+
+Check them live: open https://<your-domain>/projects/image-check.html
+Green = the file is there. Red = missing at that exact path.

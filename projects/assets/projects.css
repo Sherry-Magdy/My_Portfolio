@@ -563,3 +563,22 @@ html[data-theme="dark"] .pp-quiz-fb.is-no b { color: var(--pink-soft); }
 .pp .glow { opacity: .64; }
 .pp .glow-3 { opacity: .46; }
 html[data-theme="light"] .pp .glow { opacity: .56; }
+
+/* ---------- an image that did not load says so, instead of an empty tile ---------- */
+.pp-shot.is-missing .pp-thumb,
+.op-media.is-missing {
+  display: grid; place-items: center; background:
+    repeating-linear-gradient(135deg, rgba(255, 92, 158, .06) 0 10px, rgba(47, 201, 232, .06) 10px 20px),
+    var(--surface-2);
+}
+.pp-shot.is-missing .pp-thumb img,
+.op-media.is-missing img { display: none; }
+.pp-shot.is-missing .pp-thumb::after,
+.op-media.is-missing::after {
+  content: "⚠ " attr(data-missing);
+  font-family: var(--font-mono); font-size: .58rem; line-height: 1.6;
+  color: var(--muted); text-align: center; padding: 12px; word-break: break-all;
+  direction: ltr;
+}
+.pp-shot.is-missing .pp-thumb-zoom,
+.op-media.is-missing .op-zoom { display: none; }

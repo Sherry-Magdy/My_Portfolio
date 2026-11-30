@@ -103,6 +103,7 @@ window.I18N = {
 
     "proj.eyebrow": "04 — Projects",
     "proj.title": "Things I've built.",
+    "proj.all": "All n8n projects",
 
     "serv.eyebrow": "05 — Services",
     "serv.title": "What I can do for you.",
@@ -238,6 +239,7 @@ window.I18N = {
 
     "proj.eyebrow": "04 — المشاريع",
     "proj.title": "أشياء بنيتها.",
+    "proj.all": "كل مشاريع n8n",
 
     "serv.eyebrow": "05 — الخدمات",
     "serv.title": "ما أستطيع عمله معك.",

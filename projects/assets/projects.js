@@ -253,8 +253,9 @@
       var i = set.length;
       set.push({ src: src, cap: cap });
       figs.push('<figure class="pp-shot">' +
-        '<a class="pp-thumb" href="' + gEsc(src) + '" data-lb="' + setId + '" data-lb-i="' + i + '" aria-label="' + gEsc(STR.open) + '">' +
-        '<img src="' + gEsc(src) + '" alt="' + gEsc((cap && cap.en) || "") + '" loading="lazy" decoding="async">' +
+        '<a class="pp-thumb" href="' + gEsc(src) + '" data-lb="' + setId + '" data-lb-i="' + i + '" data-missing="' + gEsc(src) + '" aria-label="' + gEsc(STR.open) + '">' +
+        '<img src="' + gEsc(src) + '" alt="' + gEsc((cap && cap.en) || "") + '" loading="lazy" decoding="async"' +
+        ' onerror="var f=this.closest(\'figure\');if(f){f.classList.add(\'is-missing\');}">' +
         '<span class="pp-thumb-zoom" aria-hidden="true"></span></a>' +
         (has(cap) ? '<figcaption>' + bi(cap) + '</figcaption>' : '') + '</figure>');
     }
@@ -271,10 +272,15 @@
       '<p>' + bi(STR.shotsHint) + '</p></div><div class="pp-shots">' + figs.join("") + '</div></section>';
 
     host.querySelectorAll("img").forEach(function (img) {
+      /* a file that failed before this script ran still needs to be visible,
+         not an empty tile: mark it so the CSS shows the missing path */
+      if (img.complete && img.naturalWidth === 0) {
+        var bad = img.closest("figure");
+        if (bad) bad.classList.add("is-missing");
+      }
       img.addEventListener("error", function () {
         var f = img.closest("figure");
-        if (f) f.parentNode.removeChild(f);
-        if (!host.querySelector("figure")) host.innerHTML = "";
+        if (f) f.classList.add("is-missing");
       });
       /* tall phone / chat shots keep the whole frame inside the same thumbnail box */
       function shape() {
@@ -301,8 +307,10 @@
 
       var media = "";
       if (it.image || shots.length) {
-        media = '<button class="op-media" type="button" data-lb="' + setId + '" data-lb-i="0" aria-label="' + gEsc(STR.open) + '">' +
-          '<img src="' + gEsc(it.image || shots[0].src) + '" alt="" loading="lazy" decoding="async">' +
+        var mSrc = it.image || shots[0].src;
+        media = '<button class="op-media" type="button" data-lb="' + setId + '" data-lb-i="0" data-missing="' + gEsc(mSrc) + '" aria-label="' + gEsc(STR.open) + '">' +
+          '<img src="' + gEsc(mSrc) + '" alt="" loading="lazy" decoding="async"' +
+          ' onerror="var m=this.closest(\'.op-media\');if(m){m.classList.add(\'is-missing\');}">' +
           '<span class="op-zoom" aria-hidden="true">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 4.4 4.4M11 8.6v4.8M8.6 11h4.8"/></svg>' +
             (shots.length > 1 ? '<b>' + shots.length + '</b>' : '') +
@@ -321,9 +329,13 @@
     host.innerHTML = '<section class="pp-block pp-reveal"><div class="pp-sec-head"><h2>' + bi(STR.other) + '</h2>' +
       '<p>' + bi(STR.otherSub) + '</p></div><div class="op-grid">' + cards.join("") + '</div></section>';
     host.querySelectorAll(".op-media img").forEach(function (img) {
+      if (img.complete && img.naturalWidth === 0) {
+        var bad = img.closest(".op-media");
+        if (bad) bad.classList.add("is-missing");
+      }
       img.addEventListener("error", function () {
         var m = img.closest(".op-media");
-        if (m) m.parentNode.removeChild(m);
+        if (m) m.classList.add("is-missing");
       });
     });
   }
