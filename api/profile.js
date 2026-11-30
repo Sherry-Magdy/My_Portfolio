@@ -21,7 +21,7 @@ module.exports.PROFILE = {
   languages: "Arabic (native), English (fluent), Italian and Turkish (basic).",
 
   summary:
-    "Web Designer and AI Automation Engineer with hands-on training in responsive websites (HTML, CSS, JavaScript) and AI-driven automation workflows with n8n. Computer Science and IT student at El Shorouk Academy (GPA 3.12/4.00). Trained with ITI (Machine Learning & AI), NTI (Web Design) and DEPI (AI Automation with n8n). Completed a hands-on internship building an AI employee-assistant chatbot. Skilled in Python, data-analysis libraries, and secure, scalable AI-powered automation.",
+    "Web Designer and AI Automation Engineer with hands-on training in responsive websites (HTML, CSS, JavaScript) and AI-driven automation workflows with n8n. Computer Science and IT at El Shorouk Academy (GPA 3.12/4.00). Trained with ITI (Machine Learning & AI), NTI (Web Design) and DEPI (AI Automation with n8n). Completed a hands-on internship building an AI employee-assistant chatbot. Skilled in Python, data-analysis libraries, and secure, scalable AI-powered automation.",
 
   education: [
     {
