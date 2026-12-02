@@ -24,6 +24,6 @@ window.PP_DEMO = {
   },
   "recruitment": {
     "apply": "https://iciness-islamic-unbounded.ngrok-free.dev/form/8416c400-af44-436c-90d4-0d623dbf1d98",
-    "hr": ""          // HR results sheet
+    "hr": "https://docs.google.com/spreadsheets/d/1Ib_IBacxJOKsQwJVnuqcqW7fjFf9KmpHm2WYnMGELPI/edit?usp=sharing"          // HR results sheet
   }
 };

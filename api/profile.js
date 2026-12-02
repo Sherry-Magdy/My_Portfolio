@@ -29,7 +29,7 @@ module.exports.PROFILE = {
       school: "El Shorouk Academy, Cairo, Egypt",
       degree: "Bachelor of Computer Science and Information Technology",
       dates: "2024 – 2028 (expected)",
-      detail: "Currently in 2nd year. GPA 3.12 / 4.00."
+      detail: "GPA 3.12 / 4.00."
     }
   ],
 
