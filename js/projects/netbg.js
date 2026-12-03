@@ -1,7 +1,9 @@
-/* n8n-node canvas background, shared with the main portfolio */
+/* n8n-node canvas background: same renderer and palette as the home page (js/home/main.js) */
 (function () {
   "use strict";
   var root = document.documentElement;
+  /* was missing here (the home page defines it): without it the canvas stopped after one still frame */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function initNet() {
     var cv = document.getElementById("net");
     if (!cv || !cv.getContext) return;
@@ -9,26 +11,52 @@ function initNet() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var W = 0, H = 0, raf = 0, running = false, startedAt = 0, lastT = 0;
     var mouse = { x: 0, y: 0, active: false };
-    var pal = {};
+    var pal = {};   // current palette (see colors below)
     var lanes = [];
 
     var NODE_W = 60, NODE_H = 42, GAP = 62, STEP = NODE_W + GAP;
 
+    /* ===== background canvas colors (same as the home page) ===== */
+    var COLORS_LIGHT = {
+      card: "rgba(255,255,255,.93)",      // node box fill
+      border: "rgba(255,92,158,.32)",     // node border (pink)
+      border2: "rgba(47,201,232,.30)",    // node border (cyan)
+      icon: "rgba(225,61,129,.85)",       // node icon (pink)
+      iconAlt: "rgba(36,175,205,.9)",     // node icon (cyan)
+      wire: "rgba(112,104,150,.30)",      // lines between nodes
+      port: "rgba(255,92,158,.6)",        // dots at the line ends
+      pulse: "rgba(255,92,158,.95)",      // moving dot on the lines
+      pulseGlow: "rgba(255,92,158,.35)",  // glow around the moving dot
+      grid: "rgba(16,20,42,.05)",         // background dot grid
+      alpha: 0.6                          // overall strength
+    };
+    /* ===== background canvas colors (dark) ===== */
+    var COLORS_DARK = {
+      card: "rgba(20,28,52,.92)",
+      border: "rgba(255,143,189,.42)",
+      border2: "rgba(142,230,246,.34)",
+      icon: "rgba(255,163,201,.95)",
+      iconAlt: "rgba(142,230,246,.95)",
+      wire: "rgba(142,230,246,.34)",
+      port: "rgba(255,143,189,.75)",
+      pulse: "rgba(142,230,246,1)",
+      pulseGlow: "rgba(47,201,232,.45)",
+      grid: "rgba(255,255,255,.05)",
+      alpha: 0.72
+    };
+
+    /* pick the palette that matches the current theme */
     function readColors() {
       var dark = root.getAttribute("data-theme") === "dark";
+      pal = dark ? COLORS_DARK : COLORS_LIGHT;
       pal.dark = dark;
-      pal.card = dark ? "rgba(20,28,52,.92)" : "rgba(255,255,255,.93)";
-      pal.border = dark ? "rgba(255,143,189,.42)" : "rgba(255,92,158,.32)";
-      pal.border2 = dark ? "rgba(142,230,246,.34)" : "rgba(47,201,232,.30)";
-      pal.icon = dark ? "rgba(255,163,201,.95)" : "rgba(225,61,129,.85)";
-      pal.iconAlt = dark ? "rgba(142,230,246,.95)" : "rgba(36,175,205,.9)";
-      pal.wire = dark ? "rgba(142,230,246,.34)" : "rgba(112,104,150,.30)";
-      pal.port = dark ? "rgba(255,143,189,.75)" : "rgba(255,92,158,.6)";
-      pal.pulse = dark ? "rgba(142,230,246,1)" : "rgba(255,92,158,.95)";
-      pal.pulseGlow = dark ? "rgba(47,201,232,.45)" : "rgba(255,92,158,.35)";
-      pal.grid = dark ? "rgba(255,255,255,.05)" : "rgba(16,20,42,.05)";
-      pal.alpha = dark ? 0.72 : 0.6;
     }
+    /* re-read the colors (and repaint) whenever the theme button changes data-theme */
+    function onThemeChange() {
+      readColors();
+      if (!running) draw(0, true);
+    }
+    new MutationObserver(onThemeChange).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     window.__netColors = readColors;
     readColors();
 

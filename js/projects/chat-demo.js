@@ -71,8 +71,11 @@ window.PP_CHAT = {
       cancelled: { en: "Cancelled — the cart is empty. Start again whenever you like.", ar: "اتلغى — السلة فاضية. ابدأي من جديد وقت ما تحبي." },
       empty: { en: "Your cart is empty — tell me what you'd like first.", ar: "سلتك فاضية — قوللي عايزة إيه الأول." },
       nope: { en: "I didn't catch that. Try “2 spanish latte”, or tap menu.", ar: "مفهمتش. جرّبي «2 سبانيش لاتيه»، أو دوسي على المنيو." },
+      hello: { en: "Hey there 👋 Welcome! Try “2 spanish latte”, or type “menu” to see what we have.", ar: "أهلاً بيكي 👋 نورتي! جرّبي «2 سبانيش لاتيه»، أو اكتبي «منيو» تشوفي المتاح." },
+      demo: { en: "This is a demo, not a live chat, so I only understand a few things 🙂 Try “2 spanish latte”, “menu”, “pickup” or “delivery”, or just tap the buttons above.", ar: "ده ديمو مش شات حقيقي، فبفهم شوية حاجات بس 🙂 جرّبي «2 سبانيش لاتيه» أو «منيو» أو «استلام» أو «توصيل»، أو دوسي على الأزرار فوق." },
       again: { en: "Want to order something else? Tap menu.", ar: "عايزة تطلبي حاجة تانية؟ دوسي على المنيو." },
       out: { en: "Sorry — {item} is sold out right now, so I didn't add it. Want something else?", ar: "معلش — {item} خلص دلوقتي، فمضفتهوش. تحبي حاجة تانية؟" }
+      
     }
   },
 
@@ -132,6 +135,8 @@ window.PP_CHAT = {
       confirmedDelivery: { en: "Reservation {id} is held, and the pharmacist will call you in a few minutes 💊", ar: "الحجز {id} محفوظ، والصيدلي هيكلمك في خلال دقايق 💊" },
       cancelled: { en: "Cancelled — nothing is reserved. Start again whenever you like.", ar: "اتلغى — مفيش حجز. ابدأي من جديد وقت ما تحبي." },
       nope: { en: "I couldn't find that in the catalog. Try “panadol”, or tap menu.", ar: "مش لاقيه في الكتالوج. جرّبي «بنادول»، أو دوسي على المنيو." },
+      hello: { en: "Hello 👋 Welcome! Try “panadol”, or type “menu” to see what's in stock.", ar: "أهلاً بيكي 👋 نورتي! جرّبي «بنادول»، أو اكتبي «منيو» تشوفي المتوفر." },
+demo: { en: "This is a demo, not a live chat, so I only know a few medicines 🙂 Try “panadol”, “augmentin” or “menu”, or just tap the buttons above.", ar: "ده ديمو مش شات حقيقي، فبعرف كام دوا بس 🙂 جرّبي «بنادول» أو «اوجمنتين» أو «منيو»، أو دوسي على الأزرار فوق." },
       again: { en: "Anything else? Tap menu to see what's in stock.", ar: "حاجة تانية؟ دوسي على المنيو تشوفي المتوفر." },
       pending: { en: "This one needs the pharmacist before I reserve it.", ar: "الصنف ده محتاج موافقة الصيدلي قبل ما أحجزه." },
       approve: { en: "Approve", ar: "موافقة" },

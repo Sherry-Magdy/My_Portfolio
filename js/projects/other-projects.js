@@ -126,22 +126,6 @@ shots: [
     url: ""
   },
   {
-    title: { en: "HR Policy Assistant", ar: "مساعد سياسات الموارد البشرية" },
-    line: {
-      en: "A RAG chat that answers policy questions in Arabic from the company documents",
-      ar: "شات RAG بيجاوب على أسئلة السياسات بالعربي من ملفات الشركة"
-    },
-    image: "../imgs/gallery/other/hr-policy.png",
-   shots: [
-  { src: "../imgs/gallery/other/hr-policy.png", cap: { en: "The RAG workflow: documents in, answers out", ar: "وورك فلو الـ RAG: الملفات داخلة والإجابات خارجة" } },
-  { src: "../imgs/gallery/other/hr-policy-full-workflow.png", cap: { en: "The full workflow, end to end", ar: "الوورك فلو كامل من الأول للآخر" } },
-  { src: "../imgs/gallery/other/hr-policy-output.jpg", cap: { en: "The chat answering in Arabic from the company documents, and saying plainly when a question is out of scope", ar: "الشات بيجاوب بالعربي من ملفات الشركة، وبيقول بصراحة لما السؤال برّه النطاق" } },
-  { src: "../imgs/gallery/other/hr-policy-output2.png", cap: { en: "Another question answered from the policy documents", ar: "سؤال تاني اتجاب عليه من ملفات السياسات" } },
-  { src: "../imgs/gallery/other/hr-policy-output3.png", cap: { en: "A third answer from the policy documents", ar: "إجابة تالتة من ملفات السياسات" } }
-],
-    url: ""
-  },
-  {
     title: { en: "Job Application Coach + CV Feedback Bot", ar: "مدرب التقديم للوظايف + بوت تقييم السيرة الذاتية" },
     line: {
       en: "Two workflows: a multi-agent coach that matches your CV to a job, and a bot that reviews your CV by email",

@@ -608,6 +608,8 @@
         return { item: c.item, qty: qty, at: c.at };
       });
     }
+    var GREETING = /^\s*(hello|hi|hey|hiya|hola|salam|good\s*(morning|evening)|سلام|السلام|اهلا|أهلا|اهلاً|أهلاً|هاي|هلا|هلو|ازيك|إزيك|مرحبا|صباح|مساء)/i;
+    
 
     function send(raw) {
       var text = String(raw || "").trim();
@@ -668,9 +670,10 @@
         }
       }
       if (!hits.length) {
-        bot(state.cart.length ? S.nope : S.nope);
-        return;
-      }
+         if (S.hello && GREETING.test(text)) bot(S.hello);
+         else bot(S.demo || S.nope);
+         return;
+     }
       hits.forEach(function (h) {
         var line = state.cart.filter(function (l) { return l.name.en === h.item.name.en; })[0];
         if (line) line.qty += h.qty;

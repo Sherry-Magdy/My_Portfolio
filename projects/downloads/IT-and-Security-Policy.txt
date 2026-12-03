@@ -1,0 +1,19 @@
+Horizon Byte Solutions - IT and Security Policy (fictional company, training material)
+
+1. Passwords
+Passwords must be at least 12 characters and include letters, numbers and symbols. Passwords expire every 90 days. Multi-factor authentication (MFA) is mandatory for email, VPN and the HR portal.
+
+2. Company Laptops
+Every employee receives a company laptop. Laptops must be locked when unattended and encrypted. Lost or stolen laptops must be reported to IT within 24 hours at it-support@horizonbyte.example or extension 400.
+
+3. Personal Devices
+Personal phones may be used for company email only after installing the company's device management app. Company data must never be stored on personal USB drives.
+
+4. Software
+Only software from the approved software catalog may be installed. Requests for new software are submitted through the IT portal and are reviewed within 5 working days.
+
+5. AI Tools
+Employees may use approved AI tools (listed in the IT portal) for work. Confidential client data, source code and personal employee data must never be pasted into public AI tools.
+
+6. Security Incidents
+Suspicious emails must be reported with the "Report Phishing" button in Outlook. Any suspected data breach must be reported to IT immediately and no later than 1 hour after discovery.

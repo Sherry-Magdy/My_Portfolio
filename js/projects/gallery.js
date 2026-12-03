@@ -23,31 +23,23 @@ window.PP_GALLERY = {
     },
     outputs: [
       "../imgs/gallery/orders-kitchen/kitchen.jpg",
-      "../imgs/gallery/orders-kitchen/instagram.jpg",
-       "../imgs/gallery/orders-kitchen/messenger-menu.jpg",
-      "../imgs/gallery/orders-kitchen/messenger-order.jpg",
-      "../imgs/gallery/orders-kitchen/telegram-kitchen.jpg"
+      /* one card, flip through the 4 chat screenshots (same as the pharmacy page) */
+      [
+        "../imgs/gallery/orders-kitchen/instagram.jpg",
+        "../imgs/gallery/orders-kitchen/messenger-menu.jpg",
+        "../imgs/gallery/orders-kitchen/messenger-order.jpg",
+        "../imgs/gallery/orders-kitchen/telegram-kitchen.jpg"
+      ]
     ],
     outputCaptions: [
       {
         en: "Kitchen side — order confirmation, the daily special, special requests, and its own error branch",
         ar: "جهة المطبخ — تأكيد الطلب، طلب اليوم، الطلبات الخاصة، ومسار الأخطاء"
       },
+      /* caption for the chat card (it covers all 4 screenshots) */
       {
-        en: "A real order in the Instagram DM: two Spanish lattes, then the customer changes the order and the cart follows",
-        ar: "طلب حقيقي على إنستجرام: اتنين سبانيش لاتيه، وبعدين العميل عدّل الطلب والسلة اتغيرت معاه"
-      },
-       {
-        en: "The same flow on Messenger: the menu, an order in Arabic and English, and the live cart",
-        ar: "نفس الفلو على ماسنجر: المنيو، طلب بالعربي والإنجليزي، والسلة الحية"
-      },
-      {
-        en: "Order confirmed, with the cart saved when the cafe is closed",
-        ar: "تأكيد الطلب، والسلة بتتحفظ لو الكافيه مقفول"
-      },
-      {
-        en: "What the kitchen gets on Telegram: new orders, a customer who needs a person, and the error alert",
-        ar: "اللي بيوصل للمطبخ على تيليجرام: طلبات جديدة، عميل عايز حد، وتنبيه الخطأ"
+        en: "The chats: a real Instagram DM order that the cart follows, the same flow on Messenger (menu, Arabic and English, confirmation), and what the kitchen gets on Telegram",
+        ar: "الشاتات: طلب حقيقي على إنستجرام والسلة بتتغير معاه، نفس الفلو على ماسنجر (المنيو، عربي وإنجليزي، التأكيد)، واللي بيوصل للمطبخ على تيليجرام"
       }
     ],
     problem: {
@@ -176,7 +168,15 @@ window.PP_GALLERY = {
       "../imgs/gallery/recruitment/eval.jpg",
       "../imgs/gallery/recruitment/applications.jpg",
       "../imgs/gallery/recruitment/drive-cvs.jpg",
-      "../imgs/gallery/recruitment/invite.jpg"
+      "../imgs/gallery/recruitment/invite.jpg",
+      /* RAG HR assistant: ONE card, flip through all 5 images (2 workflow shots, then 3 chat answers) */
+      [
+        "../imgs/gallery/other/hr-policy.png",
+        "../imgs/gallery/other/hr-policy-full-workflow.png",
+        "../imgs/gallery/other/hr-policy-output.jpg",
+        "../imgs/gallery/other/hr-policy-output2.png",
+        "../imgs/gallery/other/hr-policy-output3.png"
+      ]
     ],
     outputCaptions: [
       {
@@ -194,6 +194,11 @@ window.PP_GALLERY = {
       {
         en: "The candidate gets an interview invitation with a one-tap availability button",
         ar: "المتقدم بيوصله دعوة مقابلة بزرار يبعت فيه مواعيده"
+      },
+      /* one caption for the whole RAG card (it explains all 5 images) */
+      {
+        en: "HR Policy Assistant (RAG) — flip through: the workflow in n8n end to end (company documents in, answers out), then the chat answering in Arabic from the policy documents and saying plainly when a question is out of scope",
+        ar: "مساعد سياسات الموارد البشرية (RAG) — قلّبي فيهم: الوورك فلو في n8n من الأول للآخر (ملفات الشركة داخلة والإجابات خارجة)، وبعدين الشات بيجاوب بالعربي من ملفات السياسات وبيقول بصراحة لما السؤال برّه النطاق"
       }
     ],
     problem: {
